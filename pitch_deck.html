@@ -141,19 +141,28 @@
       display: none;
       max-width: 1120px;
       width: 100%;
-      margin: 0 auto 20px;
+      margin: 18px auto 24px;
       border: 1.5px solid var(--rule-strong);
       background: var(--paper);
+      padding: 16px;
     }
 
     .canva-drawer.open {
       display: block;
     }
 
-    .canva-drawer iframe {
+    .canva-drawer img {
       width: 100%;
-      aspect-ratio: 16 / 9;
-      border: 0;
+      height: auto;
+      display: block;
+      border: 1px solid var(--rule);
+    }
+
+    body.canva-mode .deck-stage {
+      display: none;
+    }
+
+    body.canva-mode .canva-drawer {
       display: block;
     }
 
@@ -331,15 +340,16 @@
       <select id="slide-jump" class="slide-select" aria-label="Jump to slide"></select>
       <button type="button" class="ctrl-btn" id="btn-next">Next (&rarr;)</button>
       <button type="button" class="ctrl-btn" id="btn-grid">Grid (G)</button>
-      <a href="https://www.canva.com/d/cM1HmdI38GLKt6k" target="_blank" rel="noopener noreferrer" class="ctrl-btn" style="text-decoration:none;">Canva View</a>
-      <a href="https://www.canva.com/d/3kCBFmDiT3O79W3" target="_blank" rel="noopener noreferrer" class="ctrl-btn" style="text-decoration:none;">Canva Edit</a>
-      <button type="button" class="ctrl-btn" id="btn-deck-canva">Embed Canva</button>
-      <button type="button" class="ctrl-btn primary" onclick="window.print()">Print / Save PDF</button>
+      <button type="button" class="ctrl-btn" id="btn-deck-canva">Canva Slides Mode</button>
+      <a href="assets/ParityGate_Systems_Pitch_Deck.pdf" download class="ctrl-btn" style="text-decoration:none;">PDF</a>
+      <a href="https://www.canva.com/d/cM1HmdI38GLKt6k" target="_blank" rel="noopener noreferrer" class="ctrl-btn" style="text-decoration:none;">Open Canva</a>
+      <a href="https://www.canva.com/d/3kCBFmDiT3O79W3" target="_blank" rel="noopener noreferrer" class="ctrl-btn" style="text-decoration:none;">Edit Canva</a>
+      <button type="button" class="ctrl-btn primary" onclick="window.print()">Print</button>
     </div>
   </header>
 
   <div id="canva-drawer" class="canva-drawer">
-    <iframe id="canva-drawer-frame" data-src="https://www.canva.com/design/DAHfHbZsP68/view?embed" title="ParityGate Canva Deck Embed" allowfullscreen loading="lazy"></iframe>
+    <img id="canva-drawer-img" src="assets/slides/slide-01.png" alt="ParityGate Canva Slide 01">
   </div>
 
   <main class="deck-stage">
@@ -816,8 +826,7 @@
       const nextBtn = document.getElementById("btn-next");
       const gridBtn = document.getElementById("btn-grid");
       const canvaBtn = document.getElementById("btn-deck-canva");
-      const canvaDrawer = document.getElementById("canva-drawer");
-      const canvaFrame = document.getElementById("canva-drawer-frame");
+      const canvaImg = document.getElementById("canva-drawer-img");
       let current = 0;
 
       if (jump) {
@@ -834,38 +843,41 @@
         });
       }
 
-      if (canvaBtn && canvaDrawer && canvaFrame) {
+      if (canvaBtn) {
         canvaBtn.addEventListener("click", () => {
-          const open = !canvaDrawer.classList.contains("open");
-          if (open && !canvaFrame.getAttribute("src")) {
-            canvaFrame.setAttribute("src", canvaFrame.dataset.src);
-          }
-          canvaDrawer.classList.toggle("open", open);
-          canvaBtn.textContent = open ? "Hide Canva" : "Embed Canva";
+          document.body.classList.remove("grid-mode");
+          const on = document.body.classList.toggle("canva-mode");
+          canvaBtn.textContent = on ? "HTML Deck Mode" : "Canva Slides Mode";
         });
       }
 
       function show(idx) {
         current = (idx + slides.length) % slides.length;
         slides.forEach((s, i) => s.classList.toggle("active", i === current));
-        counter.textContent = `SLIDE ${String(current + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+        const numStr = String(current + 1).padStart(2, "0");
+        counter.textContent = `SLIDE ${numStr} / ${String(slides.length).padStart(2, "0")}`;
         if (jump) jump.value = String(current);
+        if (canvaImg) {
+          canvaImg.src = `assets/slides/slide-${numStr}.png`;
+          canvaImg.alt = `ParityGate Canva Slide ${numStr}`;
+        }
       }
 
       let touchStartX = 0;
-      const stage = document.querySelector(".deck-stage");
-      if (stage) {
-        stage.addEventListener("touchstart", (e) => {
+      const touchTargets = [document.querySelector(".deck-stage"), document.getElementById("canva-drawer")];
+      touchTargets.forEach((target) => {
+        if (!target) return;
+        target.addEventListener("touchstart", (e) => {
           touchStartX = e.changedTouches[0].screenX;
         }, { passive: true });
-        stage.addEventListener("touchend", (e) => {
+        target.addEventListener("touchend", (e) => {
           if (document.body.classList.contains("grid-mode")) return;
           const dx = e.changedTouches[0].screenX - touchStartX;
           if (Math.abs(dx) > 48) {
             show(dx < 0 ? current + 1 : current - 1);
           }
         }, { passive: true });
-      }
+      });
 
       prevBtn.addEventListener("click", () => {
         document.body.classList.remove("grid-mode");

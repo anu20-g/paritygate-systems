@@ -18,19 +18,60 @@
     });
   }
 
-  // 2. On-Demand Canva Embed Toggle (index.html)
-  const canvaToggleBtn = document.getElementById("btn-canva-embed");
-  const canvaWrap = document.getElementById("canva-embed-wrap");
-  const canvaFrame = document.getElementById("canva-embed-frame");
-  if (canvaToggleBtn && canvaWrap && canvaFrame) {
-    canvaToggleBtn.addEventListener("click", () => {
-      const opening = !canvaWrap.classList.contains("open");
-      if (opening && !canvaFrame.getAttribute("src")) {
-        canvaFrame.setAttribute("src", canvaFrame.dataset.src);
-      }
-      canvaWrap.classList.toggle("open", opening);
-      canvaToggleBtn.textContent = opening ? "Hide Embedded Canva" : "Preview Canva Embed";
-    });
+  // 2. Native Canva Exported Slide Gallery (index.html — zero iframe refusal)
+  const canvaToggleBtn = document.getElementById("btn-canva-gallery");
+  const canvaWrap = document.getElementById("canva-gallery-wrap");
+  const canvaImg = document.getElementById("canva-slide-img");
+  const canvaCounter = document.getElementById("canva-slide-counter");
+  const canvaPrev = document.getElementById("canva-prev");
+  const canvaNext = document.getElementById("canva-next");
+  const canvaThumbs = document.getElementById("canva-thumbs");
+  if (canvaWrap && canvaImg && canvaCounter && canvaThumbs) {
+    const TOTAL_SLIDES = 11;
+    let slideIdx = 1;
+
+    function showCanvaSlide(n) {
+      slideIdx = ((n - 1 + TOTAL_SLIDES) % TOTAL_SLIDES) + 1;
+      const numStr = String(slideIdx).padStart(2, "0");
+      canvaImg.src = `assets/slides/slide-${numStr}.png`;
+      canvaImg.alt = `ParityGate Systems Canva Slide ${numStr} of ${TOTAL_SLIDES}`;
+      canvaCounter.textContent = `CANVA SLIDE ${numStr} / ${TOTAL_SLIDES}`;
+      canvaThumbs.querySelectorAll(".canva-thumb-btn").forEach((b, idx) => {
+        b.classList.toggle("active", idx + 1 === slideIdx);
+      });
+    }
+
+    for (let i = 1; i <= TOTAL_SLIDES; i++) {
+      const numStr = String(i).padStart(2, "0");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "canva-thumb-btn" + (i === 1 ? " active" : "");
+      btn.setAttribute("aria-label", `Show slide ${i}`);
+      btn.innerHTML = `<img src="assets/slides/slide-${numStr}.png" alt="Slide ${numStr}" loading="lazy">`;
+      btn.addEventListener("click", () => showCanvaSlide(i));
+      canvaThumbs.appendChild(btn);
+    }
+
+    if (canvaToggleBtn) {
+      canvaToggleBtn.addEventListener("click", () => {
+        const opening = !canvaWrap.classList.contains("open");
+        canvaWrap.classList.toggle("open", opening);
+        canvaToggleBtn.textContent = opening ? "Hide Canva Slides" : "View Canva Slides";
+      });
+    }
+    if (canvaPrev) canvaPrev.addEventListener("click", () => showCanvaSlide(slideIdx - 1));
+    if (canvaNext) canvaNext.addEventListener("click", () => showCanvaSlide(slideIdx + 1));
+
+    let touchX = 0;
+    canvaImg.addEventListener("touchstart", (e) => {
+      touchX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    canvaImg.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].screenX - touchX;
+      if (Math.abs(dx) > 40) showCanvaSlide(dx < 0 ? slideIdx + 1 : slideIdx - 1);
+    }, { passive: true });
+
+    showCanvaSlide(1);
   }
 
   // 3. 16-bit / 32-bit Unsigned Underflow vs. B_safe Simulator

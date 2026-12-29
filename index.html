@@ -86,24 +86,32 @@
     <section id="pitch-deck" class="section" style="padding:28px 0;">
       <div class="deck-banner">
         <div>
-          <div class="cell-code" style="margin-bottom:4px;">Investor &amp; Grant Presentation // Canva + Web Mirror (11 Slides)</div>
+          <div class="cell-code" style="margin-bottom:4px;">Investor &amp; Grant Presentation // Canva Rendered + Web Mirror (11 Slides)</div>
           <h2 class="serif" style="font-size:22px; line-height:1.25;">ParityGate Systems Pitch Deck (<span class="mono" style="font-size:15px;">DAHfHbZsP68</span>)</h2>
           <p style="font-size:13.5px; color:var(--ink-muted); margin-top:4px;">
-            Open the live Canva deck directly, preview embedded slides on demand, or use the mobile-friendly HTML slide viewer.
+            Swipe through the exported Canva slides natively on any device, download the PDF, or open directly in Canva.
           </p>
         </div>
         <div class="hero-actions">
-          <a href="https://www.canva.com/d/cM1HmdI38GLKt6k" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View in Canva</a>
+          <button type="button" id="btn-canva-gallery" class="btn btn-primary">Hide Canva Slides</button>
+          <a href="assets/ParityGate_Systems_Pitch_Deck.pdf" download class="btn btn-accent">Download PDF</a>
+          <a href="pitch_deck.html" class="btn">Interactive Deck</a>
+          <a href="https://www.canva.com/d/cM1HmdI38GLKt6k" target="_blank" rel="noopener noreferrer" class="btn">Open in Canva</a>
           <a href="https://www.canva.com/d/3kCBFmDiT3O79W3" target="_blank" rel="noopener noreferrer" class="btn">Edit in Canva</a>
-          <a href="pitch_deck.html" class="btn">Web Slide Viewer</a>
-          <button type="button" id="btn-canva-embed" class="btn">Preview Canva Embed</button>
         </div>
       </div>
-      <div id="canva-embed-wrap" class="deck-embed-wrap">
-        <iframe id="canva-embed-frame" class="deck-embed-frame" data-src="https://www.canva.com/design/DAHfHbZsP68/view?embed" title="ParityGate Systems Canva Pitch Deck" allowfullscreen loading="lazy"></iframe>
-        <div class="mono" style="padding:8px 14px; font-size:11.5px; color:var(--ink-muted); border-top:1px solid var(--rule);">
-          If Canva blocks framing in your browser session, open directly via <a href="https://www.canva.com/d/cM1HmdI38GLKt6k" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">canva.com/d/cM1HmdI38GLKt6k</a> or <a href="pitch_deck.html" style="text-decoration:underline;">pitch_deck.html</a>.
+      <div id="canva-gallery-wrap" class="deck-embed-wrap open">
+        <div class="canva-viewer-stage">
+          <img id="canva-slide-img" src="assets/slides/slide-01.png" alt="ParityGate Systems Canva Slide 01 of 11">
         </div>
+        <div class="canva-viewer-bar">
+          <span id="canva-slide-counter" class="mono" style="font-size:12px;">CANVA SLIDE 01 / 11</span>
+          <div style="display:flex; gap:8px;">
+            <button type="button" id="canva-prev" class="preset-btn">&larr; Prev Slide</button>
+            <button type="button" id="canva-next" class="preset-btn">Next Slide &rarr;</button>
+          </div>
+        </div>
+        <div id="canva-thumbs" class="canva-thumbs" aria-label="Slide thumbnails"></div>
       </div>
     </section>
 
