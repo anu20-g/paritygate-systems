@@ -6,11 +6,11 @@
 **Lead Inventor / CEO:** Anurag Tewary  
 **Founding Chief Officers (B.Tech CSE, AI/ML):**
 - **Anurag Tewary — CEO & Chief Architect:** Compiler-aware ML systems, discrete geometry, Stability Geometry (`PAT-001` filed, Cluster IV, `AT-HW-A01`)
-- **Arshia Sethi — CISO:** Privacy-preserving ML, watermarking, data-centric auditing & crypto-bus verification (`AS-HW-A01`, ATECC608B token)
-- **Laksh Sharma — CTO:** Inline hardware firewalls, verification & evaluation harnesses (`LS-HW-A01`, USB-C BadUSB firewall)
-- **Sumit Kaushal — COO:** MLOps, drift monitoring, model compression & industrial fault relay monitors (`SK-HW-A01`)
-- **Sarah Rastogi — CPO:** Multimodal document understanding, OCR, low-resource NLP & optical encoder hardware (`SR-HW-A01`)
-- **Saim Patel — CSO:** Graph ML, knowledge graph engineering & low-power bistable hardware control (`SP-HW-A01`)
+- **Saim Patel — CTO:** Graph ML, knowledge graph engineering & low-power bistable hardware control (`SP-HW-A01`)
+- **Arshia Sethi — CPO:** Privacy-preserving ML, watermarking, data-centric auditing & crypto-bus productization (`AS-HW-A01`, ATECC608B token)
+- **Sumit Kaushal — CISO:** Security monitoring, drift detection, model hardening & industrial fault-relay defense (`SK-HW-A01`)
+- **Laksh Sharma — COO:** Inline hardware firewall operations, verification & evaluation harnesses (`LS-HW-A01`, USB-C BadUSB firewall)
+- **Sarah Rastogi — CSO:** Multimodal document understanding, OCR, low-resource NLP & optical encoder strategy (`SR-HW-A01`)
 - **Hemant Thakur — CRO:** Edge perception, computer vision & dual-stage analog wakeup gates (`HT-HW-A01`)  
 
 **Domain:** Deterministic Post-Quantum Cryptography (PQC) & Hardware Root-of-Trust Security  
