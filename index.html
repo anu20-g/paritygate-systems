@@ -454,47 +454,47 @@
     <!-- 07 SWOT -->
     <section id="swot" class="section">
       <div class="section-head">
-        <div class="sec-num">07 // SWOT Matrix</div>
+        <div class="sec-num">07 // Product SWOT Matrix</div>
         <div>
-          <h2>Strategic assessment for registration and fundraising.</h2>
+          <h2>Product-level technical strengths, limits, and market forces.</h2>
         </div>
       </div>
 
       <div class="swot-grid">
         <div class="swot-box">
-          <h3 style="color:var(--pine);">Strengths (Internal)</h3>
+          <h3 style="color:var(--pine);">Strengths (Product)</h3>
           <ul>
-            <li>Real host-executed benchmarks (<span class="mono">pat001/002/003</span>) with reproducible JSON artifacts rather than synthetic projections.</li>
-            <li>Filed foundational IP (<span class="mono">PAT-001</span>) plus § 112 Rev 2 claim trees and rigorous prior-art triage (<span class="mono">patent_catalogue_v2</span>).</li>
-            <li>Existing MSME entity (<span class="mono">UDYAM-JH-0010572</span>) allows immediate application to MSME-compatible programs.</li>
-            <li>Low-capex software/RTL wedge (<span class="mono">ParityVerify</span>) ships without semiconductor foundry spend.</li>
+            <li>Zero wraparound bypasses (<span class="mono">0/1,500</span> vs. <span class="mono">1,500/1,500</span> naive unsigned subtraction across <span class="mono">10,000</span> stress cases; <span class="mono">100.0%</span> NIST Juliet CWE detection).</li>
+            <li>Zero-cycle valid-path overhead (<span class="mono">0.00%</span> CPU tax vs. <span class="mono">15%–42%</span> ASan or <span class="mono">3.125%</span> ARM MTE DRAM overhead) in a <span class="mono">&lt;120</span>-gate parallel comparator tree.</li>
+            <li>Drift-free <span class="mono">D4</span> integer parity (<span class="mono">0.0000%</span> drift, <span class="mono">0</span> collisions vs. <span class="mono">1,280</span> FP64 collisions on 3D <span class="mono">64x64x32</span>) and buffer-free GF-linear cipher transposition (<span class="mono">T-014</span>).</li>
+            <li>Up to <span class="mono">8,855.5x</span> sparse <span class="mono">O(P)</span> speedup plus layout-independent canonical boot verification (<span class="mono">T-042</span>) without a discrete secure element.</li>
           </ul>
         </div>
         <div class="swot-box">
-          <h3 style="color:var(--oxide);">Weaknesses (Internal)</h3>
+          <h3 style="color:var(--oxide);">Weaknesses (Product)</h3>
           <ul>
-            <li>Dedicated PQC / RTL / HIL benchmarks for <span class="mono">PAT-090/093/096/107</span> are still pending execution.</li>
-            <li>Cluster IV specs and Tier-A candidates require formal prior-art search and provisional filing.</li>
-            <li>Pre-revenue with zero external pilot deployments yet; early undergraduate leadership team balancing academic &amp; commercial execution.</li>
-            <li>Proprietorship Udyam status cannot unlock DPIIT Startup India tax/patent rebates or VC equity without Pvt Ltd / LLP incorporation.</li>
+            <li>Scoped strictly to discrete integer lattices and <span class="mono">D4</span> symmetries; does not cover non-dihedral shear, perspective warps, or unstructured adaptive meshes.</li>
+            <li>Sparse <span class="mono">O(P)</span> speedup degrades on dense payloads (<span class="mono">P/(W*H) &gt;= 10%</span>) where active-set discovery approaches sequential scan cost.</li>
+            <li>Fixed-depth arithmetic gates (<span class="mono">B_safe</span>) cannot evaluate policies requiring runtime ML inference or high-dimensional (&gt;6–8 DoF) reachability in one cycle.</li>
+            <li>Canonical state-hash verification (<span class="mono">T-042</span>) assumes deterministic transitions and initialized SRAM; 64-bit RTL bus mode enforces <span class="mono">addr[2:0] == 0</span> alignment and LSU/DMA bus integration.</li>
           </ul>
         </div>
         <div class="swot-box">
-          <h3>Opportunities (External)</h3>
+          <h3>Opportunities (Product)</h3>
           <ul>
-            <li>NIST FIPS 203/204/205 and CNSA 2.0 mandates driving forced 2026–2030 PQC hardware &amp; firmware upgrades.</li>
-            <li>EU Cyber Resilience Act &amp; defense secure-boot mandates creating buyers for deterministic state-hash attestation (<span class="mono">T-042</span>).</li>
-            <li>India Semiconductor Mission, C-DAC, and DRDO iDEX funding indigenous RISC-V &amp; hardware root-of-trust IP.</li>
-            <li>Defensive publication of <span class="mono">T-106</span> zero-drift protocol establishes standards authority while protecting narrow claims.</li>
+            <li>NIST FIPS 203/204/205 and CNSA 2.0 transition creating direct demand for lightweight, side-channel-resistant PQC cores and kernel equivalence proofs (<span class="mono">T-101</span>).</li>
+            <li>EU Cyber Resilience Act, ISO 26262, DO-254, and defense secure-boot mandates requiring deterministic memory safety and OTA state attestation (<span class="mono">T-042</span>).</li>
+            <li>Expanding RISC-V and custom SoC ecosystem seeking drop-in, binary-compatible memory-bus interlock RTL (<span class="mono">hshiu_memory_bus_interlock.v</span>).</li>
+            <li>Constrained Edge/IoT controllers lacking discrete HSMs needing sub-microsecond canonical boot verification and bit-slice power-gated ALUs.</li>
           </ul>
         </div>
         <div class="swot-box">
-          <h3>Threats (External)</h3>
+          <h3>Threats (Product)</h3>
           <ul>
-            <li>Well-capitalized PQC/HSM incumbents (PQShield, SandboxAQ, Rambus, Thales) with existing FIPS 140-3 certifications.</li>
-            <li>Dense prior art in bitsliced AES (<span class="mono">T-014</span>) and measured boot (<span class="mono">T-042</span>) requiring disciplined claim narrowing under § 103.</li>
-            <li>12–24 month enterprise silicon qualification cycles if software SDK revenue is delayed.</li>
-            <li>Immediate investor/assessor rejection if unbuilt optical QKD (<span class="mono">PAT-098/105</span>) is pitched as production-ready.</li>
+            <li>Competing hardware memory-safety architectures (CHERI capabilities, ARM MTE, hardened RISC-V PMP/ePMP) gaining native silicon adoption.</li>
+            <li>Mature PQC/HSM vendors (PQShield, Rambus, Thales, Infineon) offering certified FIPS 140-3 and Common Criteria drop-in IP.</li>
+            <li>Broader industry migration to memory-safe languages (Rust) reducing greenfield demand for retrofit C/C++ memory-bus interlocks.</li>
+            <li>Physical fault-injection vectors (EMFI, laser glitching) targeting comparator voltage/clock rails outside purely logical carry-out bounds.</li>
           </ul>
         </div>
       </div>

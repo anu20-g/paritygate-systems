@@ -595,50 +595,49 @@
     <!-- SLIDE 08 -->
     <section class="slide">
       <div class="slide-top">
-        <span>08 // SWOT Analysis</span>
-        <span>Candid Risk Assessment</span>
+        <span>08 // Product SWOT Analysis</span>
+        <span>ParityVerify &amp; ParityCore Product Assessment</span>
       </div>
       <div class="slide-body">
         <div class="grid-2">
           <div class="box">
-            <h3 style="color:#1f5e3b;">Strengths</h3>
+            <h3 style="color:#1f5e3b;">Strengths (Product)</h3>
             <ul>
-              <li>Empirically verified core primitives (<span class="mono">pat001/002/003</span>) with 0% drift and 100% wraparound attack interception.</li>
-              <li>Filed lead asset (<span class="mono">PAT-001</span>) + 12-claim Rev 2 specs + disciplined Tier-A prior-art triage.</li>
-              <li>Existing <span class="mono">UDYAM-JH-0010572</span> registration ready for MSME tracks.</li>
-              <li>Zero-fab software/RTL verification entry wedge.</li>
+              <li><span class="mono">0/1,500</span> wraparound bypasses (<span class="mono">100.0%</span> detection) and <span class="mono">0.00%</span> valid-path CPU cycle tax.</li>
+              <li><span class="mono">0.0000%</span> coordinate drift (<span class="mono">D4</span> parity) and elided GF-linear cipher transpose (<span class="mono">T-014</span>) with no swap buffer.</li>
+              <li>Up to <span class="mono">8,855.5x</span> sparse <span class="mono">O(P)</span> speedup plus HSM-free canonical boot verify (<span class="mono">T-042</span>).</li>
             </ul>
           </div>
           <div class="box">
-            <h3>Weaknesses</h3>
+            <h3>Weaknesses (Product)</h3>
             <ul>
-              <li>PQC-specific RTL synthesis &amp; side-channel HIL benchmarks still pending.</li>
-              <li>Cluster IV specs remain unfiled pending formal prior-art search.</li>
-              <li>Pre-revenue, zero external pilots, early-stage founding team balancing degree + startup load.</li>
-              <li>Proprietorship Udyam lacks DPIIT Startup India / VC equity eligibility.</li>
+              <li>Bounded to discrete integer lattices &amp; <span class="mono">D4</span> symmetries; excludes non-dihedral shear or perspective warps.</li>
+              <li>Sparse <span class="mono">O(P)</span> advantage diminishes on dense workloads (<span class="mono">P/(W*H) &gt;= 10%</span>).</li>
+              <li>Fixed-depth arithmetic gates cannot run runtime ML inference or &gt;6–8 DoF reachability in one cycle.</li>
+              <li>Requires deterministic initialized SRAM (<span class="mono">T-042</span>) and LSU/DMA bus RTL integration (<span class="mono">addr[2:0] == 0</span>).</li>
             </ul>
           </div>
           <div class="box">
-            <h3 style="color:#141413;">Opportunities</h3>
+            <h3 style="color:#141413;">Opportunities (Product)</h3>
             <ul>
-              <li>NIST FIPS 203/204/205 &amp; CNSA 2.0 forced hardware/firmware refresh cycle.</li>
-              <li>EU CRA &amp; defense secure-boot compliance demand.</li>
-              <li>India Semiconductor Mission, C-DAC, and DRDO iDEX indigenous IP funding.</li>
+              <li>NIST FIPS 203/204/205 &amp; CNSA 2.0 forced PQC hardware/firmware refresh cycle.</li>
+              <li>EU CRA, ISO 26262, &amp; DO-254 mandates for deterministic memory safety &amp; OTA attestation.</li>
+              <li>RISC-V &amp; constrained Edge/IoT SoCs needing drop-in root-of-trust without discrete HSM BOM.</li>
             </ul>
           </div>
           <div class="box">
-            <h3 style="color:#141413;">Threats</h3>
+            <h3 style="color:#141413;">Threats (Product)</h3>
             <ul>
-              <li>Incumbents (PQShield, Rambus, Thales) with FIPS 140-3 heritage.</li>
-              <li>Dense prior art in bitsliced AES (<span class="mono">T-014</span>) &amp; measured boot (<span class="mono">T-042</span>).</li>
-              <li>Long silicon qualification timelines if Tier-1 SDK pilots slip.</li>
+              <li>Native silicon alternatives (CHERI capabilities, ARM MTE, hardened RISC-V PMP/ePMP).</li>
+              <li>Incumbents (PQShield, Rambus, Thales, Infineon) with FIPS 140-3 certified drop-in IP.</li>
+              <li>Memory-safe language adoption (Rust) and physical EMFI/laser fault-injection vectors.</li>
             </ul>
           </div>
         </div>
       </div>
       <div class="slide-foot">
-        <span>STRATEGIC MATRIX</span>
-        <span>INTERNAL &amp; EXTERNAL FACTORS</span>
+        <span>PRODUCT SWOT MATRIX</span>
+        <span>TECHNICAL STRENGTHS &amp; BOUNDARIES</span>
       </div>
     </section>
 
