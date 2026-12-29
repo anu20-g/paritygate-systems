@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ParityGate Systems — Deterministic PQC &amp; Hardware Root-of-Trust</title>
+  <meta name="description" content="ParityGate Systems: carry-guarded boundary interlocks, buffer-free cipher transpositions, and canonical firmware verification for post-quantum cryptography and embedded hardware.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-lockup">
+        <a href="#top" class="brand-name">ParityGate Systems</a>
+        <span class="brand-tag">TRDL Spinout // Cluster IV</span>
+      </div>
+      <nav class="nav-row" aria-label="Primary navigation">
+        <a href="#architecture">Architecture</a>
+        <a href="#simulator">B_safe Gate Lab</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#ip-ledger">IP &amp; Filing Ledger</a>
+        <a href="#swot">SWOT</a>
+        <a href="pitch_deck.html" class="nav-cta">Pitch Deck</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="page-wrap">
+
+    <!-- HERO BROADSHEET -->
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Post-Quantum Security &amp; Deterministic Hardware Interlocks</div>
+        <h1>Cryptographic hardware and firmware verification that cannot wrap around, drift, or leak via swap timing.</h1>
+        <p class="hero-lead">
+          ParityGate Systems commercializes three verified arithmetic and geometric primitives from Tewary Research &amp; Development Lab (TRDL): carry-guarded boundary containment (<span class="mono">B_safe</span>), exact discrete <span class="mono">D4</span> parity transforms with zero coordinate drift, and canonical state-hash boot verification.
+        </p>
+        <div class="hero-actions">
+          <a href="#simulator" class="btn btn-primary">Test B_safe Interlock</a>
+          <a href="pitch_deck.html" class="btn">Open 10-Slide Pitch Deck</a>
+          <a href="#ip-ledger" class="btn">Inspect IP Provenance</a>
+        </div>
+      </div>
+
+      <aside class="spec-panel" aria-label="Entity Specification">
+        <div class="spec-panel-head">
+          <span>Entity Dossier // Spinout Spec</span>
+          <span>2026-12-29</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k">Originating Lab</span>
+          <span class="spec-v">TRDL (UDYAM-JH-0010572)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k">Classification</span>
+          <span class="spec-v">NIC 72100 // Deep-Tech R&amp;D</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k">Principal Architect</span>
+          <span class="spec-v">Anurag Tewary</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k">Lead Filed Asset</span>
+          <span class="spec-v">PAT-001 (SU/IPRC/2026/TRDL/001)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k">Primary Wedge</span>
+          <span class="spec-v">PQC Firmware + RTL Interlock SDK</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k">Target Incorporation</span>
+          <span class="spec-v">Pvt Ltd / LLP (DPIIT + Udyam)</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 01 PRODUCT STACK -->
+    <section id="architecture" class="section">
+      <div class="section-head">
+        <div class="sec-num">01 // Product Stack</div>
+        <div>
+          <h2>Three-stage deployment from software verification to silicon IP.</h2>
+          <p class="section-sub">
+            Structured so revenue and customer pilots start with zero-fab software/RTL verification tooling before qualifying FPGA and ASIC IP cores.
+          </p>
+        </div>
+      </div>
+
+      <div class="cols-3">
+        <article class="cell">
+          <div class="cell-code">Wedge 01 // Immediate SDK (0–90 Days)</div>
+          <h3>ParityVerify</h3>
+          <p>
+            Static/runtime boundary-gate verifier and canonical firmware digest engine for embedded controllers lacking discrete secure elements.
+          </p>
+          <ul>
+            <li>Core: B_safe carry-guarded predicate</li>
+            <li>Core: T-042 canonical state-hash boot verify</li>
+            <li>Core: T-101 canonical normal-form equivalence</li>
+            <li>Target: Firmware, RISC-V, IoT, Defense ECU</li>
+          </ul>
+        </article>
+
+        <article class="cell">
+          <div class="cell-code">Wedge 02 // FPGA &amp; RTL IP (3–9 Months)</div>
+          <h3>ParityCore</h3>
+          <p>
+            Synthesizable RTL blocks eliminating temporary cipher-transpose buffers, floating-point drift, and variable-latency bounds checks.
+          </p>
+          <ul>
+            <li>Core: T-014 GF-linear elided cipher transpose</li>
+            <li>Core: PAT-090 constant-power D4 parity ALU</li>
+            <li>Core: PAT-093 D4-parity SVP/lattice search</li>
+            <li>Core: PAT-107 asynchronous clock-gating trip</li>
+          </ul>
+        </article>
+
+        <article class="cell">
+          <div class="cell-code">Wedge 03 // R&amp;D Horizon (Phase 2)</div>
+          <h3>SolitonLink</h3>
+          <p>
+            Hybrid quantum-classical optical key exchange architecture using topological soliton phase winding over single-mode fiber.
+          </p>
+          <ul>
+            <li>Refs: PAT-098 &amp; PAT-105 (Rev 2 Specs)</li>
+            <li>Status: Concept / Optical HIL pending</li>
+            <li>Posture: Honest R&amp;D roadmap, not shipping</li>
+            <li>Target: Telecom &amp; diplomatic fiber links</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 SCHEMATIC & MATH -->
+    <section class="section">
+      <div class="section-head">
+        <div class="sec-num">02 // Hardware Architecture</div>
+        <div>
+          <h2>Parallel pre-execution containment without cycle overhead.</h2>
+          <p class="section-sub">
+            In standard unsigned arithmetic, checks written as <span class="mono">T_R &lt;= C_H - H_E</span> silently underflow to <span class="mono">2^w - (H_E - C_H)</span> whenever <span class="mono">H_E &gt; C_H</span>. ParityGate replaces subtraction with a carry-out-guarded addition predicate evaluated alongside state decoding.
+          </p>
+        </div>
+      </div>
+
+      <div class="schematic-box">
+        <div class="formula-strip">
+          B_safe := (T_R &gt;= 0) &amp;&amp; (T_C &gt;= 0) &amp;&amp; (!c_ovf_R) &amp;&amp; (!c_ovf_C) &amp;&amp; (T_R + H_E &lt;= C_H) &amp;&amp; (T_C + W_E &lt;= C_W)
+        </div>
+
+        <svg viewBox="0 0 980 230" width="100%" height="auto" role="img" aria-label="ParityGate three-stage hardware pipeline diagram" style="display:block; margin-top:16px;">
+          <rect x="1" y="1" width="978" height="228" fill="#f8f6f1" stroke="#c9c2b4" stroke-width="1"/>
+          <!-- Stage 1 -->
+          <rect x="28" y="36" width="270" height="156" fill="#f3f0e8" stroke="#141413" stroke-width="1.5"/>
+          <text x="44" y="60" font-family="IBM Plex Mono, monospace" font-size="11" fill="#b83a24" font-weight="700">STAGE 01 // STATE &amp; PARITY</text>
+          <text x="44" y="88" font-family="IBM Plex Sans, sans-serif" font-size="15" fill="#141413" font-weight="600">Invariant Transform Unit</text>
+          <text x="44" y="114" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#55534d">- O(P) sparse coordinate extract</text>
+          <text x="44" y="134" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#55534d">- D4 integer parity (0.00% drift)</text>
+          <text x="44" y="154" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#55534d">- GF-linear cipher transpose</text>
+          <text x="44" y="174" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#55534d">- Canonical state serializer</text>
+
+          <!-- Arrow 1->2 -->
+          <line x1="298" y1="114" x2="348" y2="114" stroke="#141413" stroke-width="1.5"/>
+          <polygon points="348,109 358,114 348,119" fill="#141413"/>
+
+          <!-- Stage 2 -->
+          <rect x="358" y="36" width="276" height="156" fill="#f3f0e8" stroke="#141413" stroke-width="1.5"/>
+          <text x="374" y="60" font-family="IBM Plex Mono, monospace" font-size="11" fill="#b83a24" font-weight="700">STAGE 02 // PARALLEL GATE</text>
+          <text x="374" y="88" font-family="IBM Plex Sans, sans-serif" font-size="15" fill="#141413" font-weight="600">Carry-Guarded Comparator</text>
+          <text x="374" y="114" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#55534d">- Evaluates T_R + H_E &lt;= C_H</text>
+          <text x="374" y="134" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#55534d">- Monitors carry flags c_ovf_R/C</text>
+          <text x="374" y="154" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#55534d">- Zero added cycle on valid path</text>
+          <text x="374" y="174" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#55534d">- Immune to unsigned wraparound</text>
+
+          <!-- Arrow 2->3 -->
+          <line x1="634" y1="114" x2="684" y2="114" stroke="#141413" stroke-width="1.5"/>
+          <polygon points="684,109 694,114 684,119" fill="#141413"/>
+
+          <!-- Stage 3 -->
+          <rect x="694" y="36" width="258" height="156" fill="#f5e6e2" stroke="#b83a24" stroke-width="1.5"/>
+          <text x="710" y="60" font-family="IBM Plex Mono, monospace" font-size="11" fill="#b83a24" font-weight="700">STAGE 03 // INTERLOCK</text>
+          <text x="710" y="88" font-family="IBM Plex Sans, sans-serif" font-size="15" fill="#141413" font-weight="600">Write-Inhibit &amp; Zeroize</text>
+          <text x="710" y="114" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#141413">- If B_safe == 1: commit S_{t+1}</text>
+          <text x="710" y="134" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#b83a24">- If B_safe == 0: inhibit WE</text>
+          <text x="710" y="154" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#b83a24">- Gate subsystem clock (PAT-107)</text>
+          <text x="710" y="174" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#b83a24">- Zeroize key registers; hold S_t</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 03 INTERACTIVE SIMULATOR -->
+    <section id="simulator" class="section">
+      <div class="section-head">
+        <div class="sec-num">03 // Live Arithmetic Proof</div>
+        <div>
+          <h2>32-bit Unsigned Underflow vs. <span class="mono">B_safe</span> Simulator</h2>
+          <p class="section-sub">
+            Test real 32-bit unsigned arithmetic directly in your browser. Inspect how naive bounds checks (<span class="mono">T_R &lt;= C_H - H_E</span>) fail on oversized operands while carry-guarded addition (<span class="mono">B_safe</span>) blocks wraparound exploits.
+          </p>
+        </div>
+      </div>
+
+      <div class="gate-sim">
+        <div class="preset-row">
+          <button type="button" class="preset-btn" data-preset="valid">Case 1: Valid In-Bounds (T=10, H=64, C=1024)</button>
+          <button type="button" class="preset-btn" data-preset="underflow">Case 2: Oversized Operand Attack (T=500, H=2048, C=1024)</button>
+          <button type="button" class="preset-btn" data-preset="overflow">Case 3: 32-bit Carry Wrap Attack (T=4294967200, H=200, C=1024)</button>
+          <button type="button" class="preset-btn" data-preset="negative">Case 4: Negative Signed Pointer (T=-12, H=32, C=1024)</button>
+        </div>
+
+        <div class="gate-controls">
+          <div class="field">
+            <label for="inp-tr">Target Offset T_R (int32)</label>
+            <input id="inp-tr" type="number" value="500">
+          </div>
+          <div class="field">
+            <label for="inp-he">Payload / Block Extent H_E (uint32)</label>
+            <input id="inp-he" type="number" value="2048">
+          </div>
+          <div class="field">
+            <label for="inp-ch">Container Limit C_H (uint32)</label>
+            <input id="inp-ch" type="number" value="1024">
+          </div>
+          <div class="field">
+            <label>&nbsp;</label>
+            <button id="btn-eval" type="button" class="btn btn-primary" style="width:100%;">Evaluate 32-bit Gate</button>
+          </div>
+        </div>
+
+        <div class="gate-results">
+          <div class="result-card" id="naive-out"></div>
+          <div class="result-card" id="bsafe-out"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 VERIFIED BENCHMARKS -->
+    <section id="benchmarks" class="section">
+      <div class="section-head">
+        <div class="sec-num">04 // Empirical Ledger</div>
+        <div>
+          <h2>Verified host primitive benchmarks (Zero-Mock Disclosure).</h2>
+          <p class="section-sub">
+            All numbers below come directly from executed host logs (<span class="mono">pat001/002/003_empirical_host_benchmarks.json</span>) on <span class="mono">Intel64 Family 6 Model 183 Stepping 1</span>. Dedicated PQC RTL synthesis and hardware-in-the-loop (HIL) metrics remain explicitly marked as pending.
+          </p>
+        </div>
+      </div>
+
+      <div class="cols-2">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th colspan="4">PAT-001 // Sparse O(P) Extraction (Active P = 25)</th>
+              </tr>
+              <tr>
+                <th>Grid Size N</th>
+                <th class="num">Dense Scan (ms)</th>
+                <th class="num">Sparse O(P) (ms)</th>
+                <th class="num">Speedup</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>64 x 64 (4,096)</td><td class="num">0.2465</td><td class="num">0.00844</td><td class="num">29.2x</td></tr>
+              <tr><td>128 x 128 (16,384)</td><td class="num">0.9582</td><td class="num">0.00790</td><td class="num">121.2x</td></tr>
+              <tr><td>256 x 256 (65,536)</td><td class="num">3.7189</td><td class="num">0.00779</td><td class="num">477.6x</td></tr>
+              <tr><td>512 x 512 (262,144)</td><td class="num">16.2333</td><td class="num">0.00791</td><td class="num">2,052.2x</td></tr>
+              <tr><td>1024 x 1024 (1,048,576)</td><td class="num">69.1440</td><td class="num">0.00781</td><td class="num"><strong>8,855.5x</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th colspan="4">PAT-003 // 10,000-Case Boundary Attack Stress Suite</th>
+              </tr>
+              <tr>
+                <th>Evaluator</th>
+                <th class="num">Wraparound Bypasses</th>
+                <th class="num">Attack Detection</th>
+                <th class="num">Eval Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Naive Unsigned Sub (<span class="mono">T &lt;= C - H</span>)</td>
+                <td class="num" style="color:var(--oxide);">1,500 / 1,500</td>
+                <td class="num">70.0%</td>
+                <td class="num">4.398 ms</td>
+              </tr>
+              <tr>
+                <td>ParityGate <span class="mono">B_safe</span> Addition</td>
+                <td class="num" style="color:var(--pine);"><strong>0 / 1,500</strong></td>
+                <td class="num" style="color:var(--pine);"><strong>100.0%</strong></td>
+                <td class="num">2.669 ms</td>
+              </tr>
+              <tr>
+                <td colspan="4" class="mono" style="font-size:11.5px; color:var(--ink-muted);">
+                  PAT-002 (D4 Integer Parity): 0 collisions (0.00% drift) across 8x8..128x128 2D tiles and 64x64x32 (131,072 voxels, 3.04x vs FP64 trig, which produced 1,280 collisions).
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 IP LEDGER -->
+    <section id="ip-ledger" class="section">
+      <div class="section-head">
+        <div class="sec-num">05 // IP &amp; Filing Ledger</div>
+        <div>
+          <h2>Honest intellectual property status and filing order.</h2>
+          <p class="section-sub">
+            Separating filed utility claims from Rev 2 technical specifications and low-prior-art Tier-A candidates prevents credibility failure during technical due diligence.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Asset ID</th>
+              <th>Mechanism / Scope</th>
+              <th>Legal / Filing Status</th>
+              <th>Validation Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>PAT-001</strong></td>
+              <td>Foundational Sparse O(P) / Geometry Engine</td>
+              <td><span class="result-badge badge-pass">Filed</span> <span class="mono">SU/IPRC/2026/TRDL/001</span></td>
+              <td>Host primitive verified (<span class="mono">pat001/002/003</span>)</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>T-042 / PAT-096</strong></td>
+              <td>Canonical state-hash firmware verifier (&lt;1 us boot model)</td>
+              <td><span class="result-badge badge-warn">Provisional Shortlist</span> Tier-A (Mod PA)</td>
+              <td>Firmware prototype &amp; RTL testbench next</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>T-014</strong></td>
+              <td>Buffer-free GF(2^8)/GF(2^128) cipher state transposition</td>
+              <td><span class="result-badge badge-warn">Search &amp; File</span> Tier-A (Mod PA)</td>
+              <td>RTL constant-time verification pending</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>T-101</strong></td>
+              <td>Canonical normal-form kernel equivalence checker</td>
+              <td><span class="result-badge badge-warn">Provisional Shortlist</span> Tier-A (Low-Mod PA)</td>
+              <td>Conformance harness buildable in Python/C</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>PAT-090 / PAT-093 / PAT-107</strong></td>
+              <td>Constant-power D4 ALU, SVP lattice search, 200ps clock-gating</td>
+              <td><span class="result-badge badge-warn">Rev 2 Spec (12 Claims)</span> Unfiled</td>
+              <td>Shared primitives verified; domain HIL pending</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>PAT-098 / PAT-105</strong></td>
+              <td>Topological soliton optical encryptor &amp; hybrid QKD exchange</td>
+              <td><span class="result-badge badge-warn">Rev 2 Spec (12 Claims)</span> Unfiled</td>
+              <td>Phase 2 R&amp;D roadmap; optical bench pending</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 06 SWOT -->
+    <section id="swot" class="section">
+      <div class="section-head">
+        <div class="sec-num">06 // SWOT Matrix</div>
+        <div>
+          <h2>Strategic assessment for registration and fundraising.</h2>
+        </div>
+      </div>
+
+      <div class="swot-grid">
+        <div class="swot-box">
+          <h3 style="color:var(--pine);">Strengths (Internal)</h3>
+          <ul>
+            <li>Real host-executed benchmarks (<span class="mono">pat001/002/003</span>) with reproducible JSON artifacts rather than synthetic projections.</li>
+            <li>Filed foundational IP (<span class="mono">PAT-001</span>) plus § 112 Rev 2 claim trees and rigorous prior-art triage (<span class="mono">patent_catalogue_v2</span>).</li>
+            <li>Existing MSME entity (<span class="mono">UDYAM-JH-0010572</span>) allows immediate application to MSME-compatible programs.</li>
+            <li>Low-capex software/RTL wedge (<span class="mono">ParityVerify</span>) ships without semiconductor foundry spend.</li>
+          </ul>
+        </div>
+        <div class="swot-box">
+          <h3 style="color:var(--oxide);">Weaknesses (Internal)</h3>
+          <ul>
+            <li>Dedicated PQC / RTL / HIL benchmarks for <span class="mono">PAT-090/093/096/107</span> are still pending execution.</li>
+            <li>Cluster IV specs and Tier-A candidates require formal prior-art search and provisional filing.</li>
+            <li>Pre-revenue with zero external pilot deployments yet; single-founder execution bandwidth.</li>
+            <li>Proprietorship Udyam status cannot unlock DPIIT Startup India tax/patent rebates or VC equity without Pvt Ltd / LLP incorporation.</li>
+          </ul>
+        </div>
+        <div class="swot-box">
+          <h3>Opportunities (External)</h3>
+          <ul>
+            <li>NIST FIPS 203/204/205 and CNSA 2.0 mandates driving forced 2026–2030 PQC hardware &amp; firmware upgrades.</li>
+            <li>EU Cyber Resilience Act &amp; defense secure-boot mandates creating buyers for deterministic state-hash attestation (<span class="mono">T-042</span>).</li>
+            <li>India Semiconductor Mission, C-DAC, and DRDO iDEX funding indigenous RISC-V &amp; hardware root-of-trust IP.</li>
+            <li>Defensive publication of <span class="mono">T-106</span> zero-drift protocol establishes standards authority while protecting narrow claims.</li>
+          </ul>
+        </div>
+        <div class="swot-box">
+          <h3>Threats (External)</h3>
+          <ul>
+            <li>Well-capitalized PQC/HSM incumbents (PQShield, SandboxAQ, Rambus, Thales) with existing FIPS 140-3 certifications.</li>
+            <li>Dense prior art in bitsliced AES (<span class="mono">T-014</span>) and measured boot (<span class="mono">T-042</span>) requiring disciplined claim narrowing under § 103.</li>
+            <li>12–24 month enterprise silicon qualification cycles if software SDK revenue is delayed.</li>
+            <li>Immediate investor/assessor rejection if unbuilt optical QKD (<span class="mono">PAT-098/105</span>) is pitched as production-ready.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>PARITYGATE SYSTEMS // COMMERCIAL SPINOUT ARCHITECTURE FOR TRDL (UDYAM-JH-0010572)</div>
+      <div>ZERO-MOCK DISCLOSURE // ALL BENCHMARK FIGURES SOURCED FROM VERIFIED HOST RUNS</div>
+    </footer>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
