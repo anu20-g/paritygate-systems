@@ -15,8 +15,9 @@
         <a href="#top" class="brand-name">ParityGate Systems</a>
         <span class="brand-tag">TRDL Spinout // Cluster IV</span>
       </div>
-      <nav class="nav-row" aria-label="Primary navigation">
-        <a href="index.html">Overview</a>
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="nav-row">Menu</button>
+      <nav id="nav-row" class="nav-row" aria-label="Primary navigation">
+        <a href="index.html" class="nav-active">Overview</a>
         <a href="architecture.html">Technical Deep-Dive</a>
         <a href="#simulator">B_safe Gate Lab</a>
         <a href="#benchmarks">Benchmarks</a>
@@ -39,8 +40,9 @@
         </p>
         <div class="hero-actions">
           <a href="architecture.html" class="btn btn-primary">Technical Deep-Dive &amp; RTL</a>
-          <a href="#simulator" class="btn">Test B_safe Interlock</a>
-          <a href="pitch_deck.html" class="btn">Open Pitch Deck</a>
+          <a href="https://www.canva.com/d/cM1HmdI38GLKt6k" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Canva Pitch Deck</a>
+          <a href="pitch_deck.html" class="btn">Interactive Web Deck</a>
+          <a href="#simulator" class="btn">B_safe Gate Lab</a>
         </div>
       </div>
 
@@ -78,6 +80,31 @@
           <span class="spec-v">Pvt Ltd / LLP (DPIIT + Udyam)</span>
         </div>
       </aside>
+    </section>
+
+    <!-- CANVA & PITCH DECK INTEGRATION -->
+    <section id="pitch-deck" class="section" style="padding:28px 0;">
+      <div class="deck-banner">
+        <div>
+          <div class="cell-code" style="margin-bottom:4px;">Investor &amp; Grant Presentation // Canva + Web Mirror (11 Slides)</div>
+          <h2 class="serif" style="font-size:22px; line-height:1.25;">ParityGate Systems Pitch Deck (<span class="mono" style="font-size:15px;">DAHfHbZsP68</span>)</h2>
+          <p style="font-size:13.5px; color:var(--ink-muted); margin-top:4px;">
+            Open the live Canva deck directly, preview embedded slides on demand, or use the mobile-friendly HTML slide viewer.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a href="https://www.canva.com/d/cM1HmdI38GLKt6k" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View in Canva</a>
+          <a href="https://www.canva.com/d/3kCBFmDiT3O79W3" target="_blank" rel="noopener noreferrer" class="btn">Edit in Canva</a>
+          <a href="pitch_deck.html" class="btn">Web Slide Viewer</a>
+          <button type="button" id="btn-canva-embed" class="btn">Preview Canva Embed</button>
+        </div>
+      </div>
+      <div id="canva-embed-wrap" class="deck-embed-wrap">
+        <iframe id="canva-embed-frame" class="deck-embed-frame" data-src="https://www.canva.com/design/DAHfHbZsP68/view?embed" title="ParityGate Systems Canva Pitch Deck" allowfullscreen loading="lazy"></iframe>
+        <div class="mono" style="padding:8px 14px; font-size:11.5px; color:var(--ink-muted); border-top:1px solid var(--rule);">
+          If Canva blocks framing in your browser session, open directly via <a href="https://www.canva.com/d/cM1HmdI38GLKt6k" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">canva.com/d/cM1HmdI38GLKt6k</a> or <a href="pitch_deck.html" style="text-decoration:underline;">pitch_deck.html</a>.
+        </div>
+      </div>
     </section>
 
     <!-- 01 PRODUCT STACK -->
@@ -220,21 +247,27 @@
 
         <div class="gate-controls">
           <div class="field">
-            <label for="inp-tr">Target Offset T_R (int32)</label>
+            <label for="inp-width">Register Width</label>
+            <select id="inp-width">
+              <option value="32" selected>32-bit Unsigned</option>
+              <option value="16">16-bit Unsigned</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inp-tr">Target Offset T_R (int)</label>
             <input id="inp-tr" type="number" value="500">
           </div>
           <div class="field">
-            <label for="inp-he">Payload / Block Extent H_E (uint32)</label>
+            <label for="inp-he">Payload Extent H_E (uint)</label>
             <input id="inp-he" type="number" value="2048">
           </div>
           <div class="field">
-            <label for="inp-ch">Container Limit C_H (uint32)</label>
+            <label for="inp-ch">Container Limit C_H (uint)</label>
             <input id="inp-ch" type="number" value="1024">
           </div>
-          <div class="field">
-            <label>&nbsp;</label>
-            <button id="btn-eval" type="button" class="btn btn-primary" style="width:100%;">Evaluate 32-bit Gate</button>
-          </div>
+        </div>
+        <div style="margin-bottom:16px;">
+          <button id="btn-eval" type="button" class="btn btn-primary">Evaluate Carry-Guarded Gate</button>
         </div>
 
         <div class="gate-results">
@@ -256,65 +289,12 @@
         </div>
       </div>
 
-      <div class="cols-2">
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th colspan="4">PAT-001 // Sparse O(P) Extraction (Active P = 25)</th>
-              </tr>
-              <tr>
-                <th>Grid Size N</th>
-                <th class="num">Dense Scan (ms)</th>
-                <th class="num">Sparse O(P) (ms)</th>
-                <th class="num">Speedup</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>64 x 64 (4,096)</td><td class="num">0.2465</td><td class="num">0.00844</td><td class="num">29.2x</td></tr>
-              <tr><td>128 x 128 (16,384)</td><td class="num">0.9582</td><td class="num">0.00790</td><td class="num">121.2x</td></tr>
-              <tr><td>256 x 256 (65,536)</td><td class="num">3.7189</td><td class="num">0.00779</td><td class="num">477.6x</td></tr>
-              <tr><td>512 x 512 (262,144)</td><td class="num">16.2333</td><td class="num">0.00791</td><td class="num">2,052.2x</td></tr>
-              <tr><td>1024 x 1024 (1,048,576)</td><td class="num">69.1440</td><td class="num">0.00781</td><td class="num"><strong>8,855.5x</strong></td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th colspan="4">PAT-003 // 10,000-Case Boundary Attack Stress Suite</th>
-              </tr>
-              <tr>
-                <th>Evaluator</th>
-                <th class="num">Wraparound Bypasses</th>
-                <th class="num">Attack Detection</th>
-                <th class="num">Eval Time</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Naive Unsigned Sub (<span class="mono">T &lt;= C - H</span>)</td>
-                <td class="num" style="color:var(--oxide);">1,500 / 1,500</td>
-                <td class="num">70.0%</td>
-                <td class="num">4.398 ms</td>
-              </tr>
-              <tr>
-                <td>ParityGate <span class="mono">B_safe</span> Addition</td>
-                <td class="num" style="color:var(--pine);"><strong>0 / 1,500</strong></td>
-                <td class="num" style="color:var(--pine);"><strong>100.0%</strong></td>
-                <td class="num">2.669 ms</td>
-              </tr>
-              <tr>
-                <td colspan="4" class="mono" style="font-size:11.5px; color:var(--ink-muted);">
-                  PAT-002 (D4 Integer Parity): 0 collisions (0.00% drift) across 8x8..128x128 2D tiles and 64x64x32 (131,072 voxels, 3.04x vs FP64 trig, which produced 1,280 collisions).
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+      <div class="tab-bar" role="tablist" aria-label="Benchmark suites">
+        <button type="button" class="tab-btn active" data-bench="pat001">PAT-001 // Sparse O(P)</button>
+        <button type="button" class="tab-btn" data-bench="pat002">PAT-002 // D4 Parity</button>
+        <button type="button" class="tab-btn" data-bench="pat003">PAT-003 // 10K Boundary Stress</button>
       </div>
+      <div id="bench-dynamic-view"></div>
     </section>
 
     <!-- 05 IP LEDGER -->
@@ -460,8 +440,15 @@
         </div>
       </div>
 
+      <div class="tab-bar mobile-only-tabs" role="tablist" aria-label="SWOT Quadrants">
+        <button type="button" class="tab-btn active" data-swot="s">Strengths</button>
+        <button type="button" class="tab-btn" data-swot="w">Weaknesses</button>
+        <button type="button" class="tab-btn" data-swot="o">Opportunities</button>
+        <button type="button" class="tab-btn" data-swot="t">Threats</button>
+      </div>
+
       <div class="swot-grid">
-        <div class="swot-box">
+        <div class="swot-box" data-quad="s">
           <h3 style="color:var(--pine);">Strengths (Product)</h3>
           <ul>
             <li>Zero wraparound bypasses (<span class="mono">0/1,500</span> vs. <span class="mono">1,500/1,500</span> naive unsigned subtraction across <span class="mono">10,000</span> stress cases; <span class="mono">100.0%</span> NIST Juliet CWE detection).</li>
@@ -470,7 +457,7 @@
             <li>Up to <span class="mono">8,855.5x</span> sparse <span class="mono">O(P)</span> speedup plus layout-independent canonical boot verification (<span class="mono">T-042</span>) without a discrete secure element.</li>
           </ul>
         </div>
-        <div class="swot-box">
+        <div class="swot-box hidden-mobile" data-quad="w">
           <h3 style="color:var(--oxide);">Weaknesses (Product)</h3>
           <ul>
             <li>Scoped strictly to discrete integer lattices and <span class="mono">D4</span> symmetries; does not cover non-dihedral shear, perspective warps, or unstructured adaptive meshes.</li>
@@ -479,7 +466,7 @@
             <li>Canonical state-hash verification (<span class="mono">T-042</span>) assumes deterministic transitions and initialized SRAM; 64-bit RTL bus mode enforces <span class="mono">addr[2:0] == 0</span> alignment and LSU/DMA bus integration.</li>
           </ul>
         </div>
-        <div class="swot-box">
+        <div class="swot-box hidden-mobile" data-quad="o">
           <h3>Opportunities (Product)</h3>
           <ul>
             <li>NIST FIPS 203/204/205 and CNSA 2.0 transition creating direct demand for lightweight, side-channel-resistant PQC cores and kernel equivalence proofs (<span class="mono">T-101</span>).</li>
@@ -488,7 +475,7 @@
             <li>Constrained Edge/IoT controllers lacking discrete HSMs needing sub-microsecond canonical boot verification and bit-slice power-gated ALUs.</li>
           </ul>
         </div>
-        <div class="swot-box">
+        <div class="swot-box hidden-mobile" data-quad="t">
           <h3>Threats (Product)</h3>
           <ul>
             <li>Competing hardware memory-safety architectures (CHERI capabilities, ARM MTE, hardened RISC-V PMP/ePMP) gaining native silicon adoption.</li>

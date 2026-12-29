@@ -107,16 +107,54 @@
 
     body.grid-mode .deck-stage {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
+      gap: 20px;
       align-items: stretch;
     }
 
     body.grid-mode .slide {
       display: flex;
-      min-height: 440px;
-      padding: 26px 28px;
+      min-height: 360px;
+      padding: 24px 22px;
       cursor: pointer;
+    }
+
+    .toolbar {
+      flex-wrap: wrap;
+    }
+
+    .toolbar-controls {
+      flex-wrap: wrap;
+    }
+
+    .slide-select {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 6px 8px;
+      border: 1px solid var(--ink);
+      background: var(--paper-card);
+      color: var(--ink);
+      min-height: 34px;
+    }
+
+    .canva-drawer {
+      display: none;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto 20px;
+      border: 1.5px solid var(--rule-strong);
+      background: var(--paper);
+    }
+
+    .canva-drawer.open {
+      display: block;
+    }
+
+    .canva-drawer iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      display: block;
     }
 
     .slide-top {
@@ -252,7 +290,13 @@
     }
 
     @media (max-width: 820px) {
-      .slide { padding: 24px 20px; }
+      .toolbar { padding: 10px 14px; gap: 10px; }
+      .toolbar-left { flex-wrap: wrap; gap: 10px; }
+      .deck-stage { padding: 14px 12px 28px; }
+      .slide { padding: 20px 16px; min-height: auto; }
+      .slide-top { flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+      .slide-foot { flex-wrap: wrap; gap: 6px; }
+      .ctrl-btn, .slide-select { padding: 7px 10px; font-size: 11px; }
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
     }
 
@@ -284,11 +328,19 @@
     </div>
     <div class="toolbar-controls">
       <button type="button" class="ctrl-btn" id="btn-prev">Prev (&larr;)</button>
+      <select id="slide-jump" class="slide-select" aria-label="Jump to slide"></select>
       <button type="button" class="ctrl-btn" id="btn-next">Next (&rarr;)</button>
       <button type="button" class="ctrl-btn" id="btn-grid">Grid (G)</button>
+      <a href="https://www.canva.com/d/cM1HmdI38GLKt6k" target="_blank" rel="noopener noreferrer" class="ctrl-btn" style="text-decoration:none;">Canva View</a>
+      <a href="https://www.canva.com/d/3kCBFmDiT3O79W3" target="_blank" rel="noopener noreferrer" class="ctrl-btn" style="text-decoration:none;">Canva Edit</a>
+      <button type="button" class="ctrl-btn" id="btn-deck-canva">Embed Canva</button>
       <button type="button" class="ctrl-btn primary" onclick="window.print()">Print / Save PDF</button>
     </div>
   </header>
+
+  <div id="canva-drawer" class="canva-drawer">
+    <iframe id="canva-drawer-frame" data-src="https://www.canva.com/design/DAHfHbZsP68/view?embed" title="ParityGate Canva Deck Embed" allowfullscreen loading="lazy"></iframe>
+  </div>
 
   <main class="deck-stage">
 
@@ -759,15 +811,60 @@
     (function () {
       const slides = Array.from(document.querySelectorAll(".slide"));
       const counter = document.getElementById("slide-counter");
+      const jump = document.getElementById("slide-jump");
       const prevBtn = document.getElementById("btn-prev");
       const nextBtn = document.getElementById("btn-next");
       const gridBtn = document.getElementById("btn-grid");
+      const canvaBtn = document.getElementById("btn-deck-canva");
+      const canvaDrawer = document.getElementById("canva-drawer");
+      const canvaFrame = document.getElementById("canva-drawer-frame");
       let current = 0;
+
+      if (jump) {
+        slides.forEach((s, i) => {
+          const opt = document.createElement("option");
+          opt.value = String(i);
+          const lbl = s.querySelector(".slide-top span")?.textContent || `Slide ${i + 1}`;
+          opt.textContent = lbl;
+          jump.appendChild(opt);
+        });
+        jump.addEventListener("change", () => {
+          document.body.classList.remove("grid-mode");
+          show(Number(jump.value));
+        });
+      }
+
+      if (canvaBtn && canvaDrawer && canvaFrame) {
+        canvaBtn.addEventListener("click", () => {
+          const open = !canvaDrawer.classList.contains("open");
+          if (open && !canvaFrame.getAttribute("src")) {
+            canvaFrame.setAttribute("src", canvaFrame.dataset.src);
+          }
+          canvaDrawer.classList.toggle("open", open);
+          canvaBtn.textContent = open ? "Hide Canva" : "Embed Canva";
+        });
+      }
 
       function show(idx) {
         current = (idx + slides.length) % slides.length;
         slides.forEach((s, i) => s.classList.toggle("active", i === current));
         counter.textContent = `SLIDE ${String(current + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+        if (jump) jump.value = String(current);
+      }
+
+      let touchStartX = 0;
+      const stage = document.querySelector(".deck-stage");
+      if (stage) {
+        stage.addEventListener("touchstart", (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        stage.addEventListener("touchend", (e) => {
+          if (document.body.classList.contains("grid-mode")) return;
+          const dx = e.changedTouches[0].screenX - touchStartX;
+          if (Math.abs(dx) > 48) {
+            show(dx < 0 ? current + 1 : current - 1);
+          }
+        }, { passive: true });
       }
 
       prevBtn.addEventListener("click", () => {

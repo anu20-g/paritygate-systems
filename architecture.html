@@ -78,12 +78,14 @@
         <a href="index.html" class="brand-name">ParityGate Systems</a>
         <span class="brand-tag">TRDL Spinout // Tech Spec</span>
       </div>
-      <nav class="nav-row" aria-label="Primary navigation">
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="nav-row">Menu</button>
+      <nav id="nav-row" class="nav-row" aria-label="Primary navigation">
         <a href="index.html">Overview</a>
         <a href="architecture.html" class="nav-active">Technical Deep-Dive</a>
         <a href="index.html#benchmarks">Benchmarks</a>
         <a href="index.html#team">Leadership</a>
         <a href="index.html#swot">SWOT</a>
+        <a href="https://www.canva.com/d/cM1HmdI38GLKt6k" target="_blank" rel="noopener noreferrer">Canva Deck</a>
         <a href="pitch_deck.html" class="nav-cta">Pitch Deck</a>
       </nav>
     </div>
@@ -271,6 +273,42 @@ endmodule</pre>
           </p>
         </div>
       </div>
+
+      <div class="gate-sim" style="margin-top:20px;">
+        <div class="cell-code" style="margin-bottom:4px;">Interactive Verifier // D4 Integer Bijectivity Playground</div>
+        <div class="gate-controls gate-controls-5">
+          <div class="field">
+            <label for="d4-op">D4 Opcode</label>
+            <select id="d4-op">
+              <option value="R0">R_0 (Identity)</option>
+              <option value="R90" selected>R_90 (90 deg CW)</option>
+              <option value="R180">R_180 (180 deg)</option>
+              <option value="R270">R_270 (270 deg CW)</option>
+              <option value="FH">F_H (Horiz Flip)</option>
+              <option value="FV">F_V (Vert Flip)</option>
+              <option value="FD">F_D (Main Diag)</option>
+              <option value="FA">F_A (Anti-Diag)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="d4-he">Height H_E</label>
+            <input id="d4-he" type="number" value="9" min="1">
+          </div>
+          <div class="field">
+            <label for="d4-we">Width W_E</label>
+            <input id="d4-we" type="number" value="16" min="1">
+          </div>
+          <div class="field">
+            <label for="d4-r">Coord r</label>
+            <input id="d4-r" type="number" value="2">
+          </div>
+          <div class="field">
+            <label for="d4-c">Coord c</label>
+            <input id="d4-c" type="number" value="11">
+          </div>
+        </div>
+        <div id="d4-out" class="result-card"></div>
+      </div>
     </section>
 
     <!-- 03 ELIDED CIPHER TRANSPOSE + SPARSE O(P) + BOOT -->
@@ -386,6 +424,7 @@ endmodule</pre>
 
   </main>
 
+  <script src="app.js"></script>
   <script>
     document.querySelectorAll(".copy-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
