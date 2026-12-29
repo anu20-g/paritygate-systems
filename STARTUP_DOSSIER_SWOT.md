@@ -3,7 +3,16 @@
 **Date:** 2026-12-29  
 **Originating Lab:** Tewary Research & Development Lab (TRDL) — Existing MSME Reg: `UDYAM-JH-0010572` (NIC `72100`)  
 **Commercialization Arm:** TRDL Intellectual Asset Corporation (TRDL-IAC)  
-**Lead Inventor / Founder:** Anurag Tewary  
+**Lead Inventor / CEO:** Anurag Tewary  
+**Founding Chief Officers (B.Tech CSE, AI/ML):**
+- **Anurag Tewary — CEO & Chief Architect:** Compiler-aware ML systems, discrete geometry, Stability Geometry (`PAT-001` filed, Cluster IV, `AT-HW-A01`)
+- **Arshia Sethi — CISO:** Privacy-preserving ML, watermarking, data-centric auditing & crypto-bus verification (`AS-HW-A01`, ATECC608B token)
+- **Laksh Sharma — CTO:** Inline hardware firewalls, verification & evaluation harnesses (`LS-HW-A01`, USB-C BadUSB firewall)
+- **Sumit Kaushal — COO:** MLOps, drift monitoring, model compression & industrial fault relay monitors (`SK-HW-A01`)
+- **Sarah Rastogi — CPO:** Multimodal document understanding, OCR, low-resource NLP & optical encoder hardware (`SR-HW-A01`)
+- **Saim Patel — CSO:** Graph ML, knowledge graph engineering & low-power bistable hardware control (`SP-HW-A01`)
+- **Hemant Thakur — CRO:** Edge perception, computer vision & dual-stage analog wakeup gates (`HT-HW-A01`)  
+
 **Domain:** Deterministic Post-Quantum Cryptography (PQC) & Hardware Root-of-Trust Security  
 
 ---
@@ -56,7 +65,7 @@ Most early-stage quantum security pitches either claim unbuilt optical QKD hardw
 
 | Strengths (Internal) | Weaknesses (Internal) |
 | :--- | :--- |
-| 1. **Empirically benchmarked core primitives** (`pat001/002/003`) already executed on real hardware with reproducible JSON logs (`0/10,000` $\mathcal{B}_{\text{safe}}$ bypasses, `0.00%` $D_4$ drift).<br>2. **Substantial patent preparation:** `PAT-001` already filed (`SU/IPRC/2026/TRDL/001`) + 12-claim Rev 2 specs (`PAT-090/093/096/107`) + clean prior-art triage (`patent_catalogue_v2` Tier A).<br>3. **Existing MSME registration (`UDYAM-JH-0010572`)** enables immediate participation in MSME/tender/ecosystem tracks.<br>4. **Low-capex software/RTL wedge** (`T-042` firmware verifier + $\mathcal{B}_{\text{safe}}$ static/RTL analyzer) requires zero fab spend to ship MVP. | 1. **Domain-specific PQC/silicon benchmarks pending:** `PAT-090`, `PAT-093`, `PAT-096`, `PAT-107` explicitly note dedicated domain/HIL simulations are not yet executed.<br>2. **Cluster IV patents unfiled:** Only `PAT-001` is formally filed; Cluster IV and Tier-A claims still require formal prior-art search + provisional/PCT filing.<br>3. **Zero commercial revenue / pilot customers** and solo-founder execution bandwidth across R&D, legal, and enterprise sales.<br>4. **Sole proprietorship limitation:** `UDYAM-JH-0010572` cannot obtain DPIIT Startup India recognition or institutional equity without incorporating a Pvt Ltd / LLP. |
+| 1. **Empirically benchmarked core primitives** (`pat001/002/003`) already executed on real hardware with reproducible JSON logs (`0/10,000` $\mathcal{B}_{\text{safe}}$ bypasses, `0.00%` $D_4$ drift).<br>2. **Substantial patent preparation:** `PAT-001` already filed (`SU/IPRC/2026/TRDL/001`) + 12-claim Rev 2 specs (`PAT-090/093/096/107`) + clean prior-art triage (`patent_catalogue_v2` Tier A).<br>3. **Existing MSME registration (`UDYAM-JH-0010572`)** enables immediate participation in MSME/tender/ecosystem tracks.<br>4. **Low-capex software/RTL wedge** (`T-042` firmware verifier + $\mathcal{B}_{\text{safe}}$ static/RTL analyzer) requires zero fab spend to ship MVP. | 1. **Domain-specific PQC/silicon benchmarks pending:** `PAT-090`, `PAT-093`, `PAT-096`, `PAT-107` explicitly note dedicated domain/HIL simulations are not yet executed.<br>2. **Cluster IV patents unfiled:** Only `PAT-001` is formally filed; Cluster IV and Tier-A claims still require formal prior-art search + provisional/PCT filing.<br>3. **Zero commercial revenue / pilot customers** and early-stage founding team balancing undergraduate academics with commercial execution.<br>4. **Sole proprietorship limitation:** `UDYAM-JH-0010572` cannot obtain DPIIT Startup India recognition or institutional equity without incorporating a Pvt Ltd / LLP. |
 
 | Opportunities (External) | Threats (External) |
 | :--- | :--- |

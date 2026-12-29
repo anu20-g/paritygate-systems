@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technical Architecture &amp; RTL Spec — ParityGate Systems</title>
+  <meta name="description" content="In-depth mathematical proofs, synthesizable 64-bit Verilog interlock (HSHIU), D4 parity datapath (D-ALU), GF-linear cipher transposition, and capability boundaries.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .code-block {
+      background: #181816;
+      color: #ede9df;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      padding: 18px 20px;
+      border: 1px solid var(--rule-strong);
+      overflow-x: auto;
+      margin: 14px 0;
+    }
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--paper-alt);
+      border: 1px solid var(--rule-strong);
+      border-bottom: none;
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .copy-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 9px;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .copy-btn:hover { background: var(--ink); color: var(--paper); }
+    .math-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .proof-card {
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-card);
+      padding: 20px;
+    }
+    .proof-card h3 {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+    .proof-card p {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+    .nav-active {
+      color: var(--ink) !important;
+      border-bottom: 1.5px solid var(--oxide) !important;
+    }
+    @media (max-width: 900px) {
+      .math-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-lockup">
+        <a href="index.html" class="brand-name">ParityGate Systems</a>
+        <span class="brand-tag">TRDL Spinout // Tech Spec</span>
+      </div>
+      <nav class="nav-row" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="architecture.html" class="nav-active">Technical Deep-Dive</a>
+        <a href="index.html#benchmarks">Benchmarks</a>
+        <a href="index.html#team">Leadership</a>
+        <a href="index.html#swot">SWOT</a>
+        <a href="pitch_deck.html" class="nav-cta">Pitch Deck</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Engineering Specification // IDM + SG Primitives</div>
+        <h1>Cutting-edge hardware interlocks, multiplier-free parity ALUs, and elided cipher algebra.</h1>
+        <p class="hero-lead">
+          Full architectural breakdown of the ParityGate technical stack—covering synthesizable 64-bit cache-bus RTL (<span class="mono">PAT-003</span>), closed-form Dihedral <span class="mono">D4</span> parity compensation (<span class="mono">PAT-002</span>), <span class="mono">O(P)</span> sparse extraction (<span class="mono">PAT-001</span>), GF-linear cipher transposition (<span class="mono">T-014</span>), and explicit operating boundaries (<span class="mono">01_TAXONOMY.md</span>).
+        </p>
+        <div class="hero-actions">
+          <a href="#hshiu-rtl" class="btn btn-primary">Inspect Verilog RTL</a>
+          <a href="#d4-alu" class="btn">D4 Parity Table</a>
+          <a href="#boundaries" class="btn">Capability Limits</a>
+        </div>
+      </div>
+
+      <aside class="spec-panel" aria-label="Target Silicon & Verification Envelope">
+        <div class="spec-panel-head">
+          <span>Target Hardware Profile</span>
+          <span>Rev 2 Spec</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k">HSHIU Gate Footprint</span>
+          <span class="spec-v">&lt;120 gates / lane (Target)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k">Target Area / Leakage</span>
+          <span class="spec-v">&lt;0.08 mm² // &lt;0.15 mW (7nm)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k">Target Interlock Delay</span>
+          <span class="spec-v">0.38–0.42 ns (Single-Cycle)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k">Valid-Path CPU Tax</span>
+          <span class="spec-v">0.00% (Parallel Decode)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k">Host Stress Suite</span>
+          <span class="spec-v">10,000 cases // 0 bypasses</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k">NIST Juliet CWE Suite</span>
+          <span class="spec-v">1,000 cases // 100.0% detect</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 01 HSHIU & B_SAFE RTL -->
+    <section id="hshiu-rtl" class="section">
+      <div class="section-head">
+        <div class="sec-num">01 // HSHIU &amp; B_safe</div>
+        <div>
+          <h2>Single-cycle memory-bus interlock &amp; unsigned wraparound immunity.</h2>
+          <p class="section-sub">
+            Over 70% of critical vulnerabilities stem from memory-safety defects (<span class="mono">CWE-119/120/121/122/787</span>). Software sanitizers (<span class="mono">ASan</span>) tax throughput by 15%–42%, ARM MTE reserves 3.125% DRAM with a 1-in-16 4-bit tag collision rate, and naive unsigned bounds checks (<span class="mono">T_R &lt;= C_H - H_E</span>) silently wrap around whenever <span class="mono">H_E &gt; C_H</span>.
+          </p>
+        </div>
+      </div>
+
+      <div class="formula-strip">
+        B_safe := (T_R &gt;= 0) &amp;&amp; (T_C &gt;= 0) &amp;&amp; (!c_ovf_R) &amp;&amp; (!c_ovf_C) &amp;&amp; (T_R + H_E &lt;= C_H) &amp;&amp; (T_C + W_E &lt;= C_W)
+      </div>
+
+      <div class="math-grid" style="margin-bottom:22px;">
+        <div class="proof-card">
+          <h3>Why Addition + Carry-Out Beats Subtraction</h3>
+          <p>
+            In <span class="mono">w</span>-bit unsigned hardware, evaluating <span class="mono">C_H - H_E</span> when <span class="mono">H_E &gt; C_H</span> underflows to <span class="mono">2^w - (H_E - C_H)</span>, permitting out-of-bounds DMA or buffer writes. Wiring the carry-out flag <span class="mono">c_ovf</span> of <span class="mono">T_R + H_E</span> directly into <span class="mono">MEM_WE = WE_in &amp; B_safe</span> guarantees <span class="mono">S_{t+1} == S_t</span> prior to SRAM bitcell latching.
+          </p>
+          <p class="mono" style="font-size:12px; color:var(--pine);">
+            Verified (pat003): 0/1,500 wraparounds bypassed vs. 1,500/1,500 bypassed in naive unsigned subtraction.
+          </p>
+        </div>
+        <div class="proof-card">
+          <h3>Cross-ISA Bus &amp; Trap Integration</h3>
+          <p>
+            The HSHIU taps off <span class="mono">[cpu_write_addr, cpu_write_data, cpu_write_req]</span> between the Load-Store Unit (LSU) or DMA ring buffer and L1/L2 cache write-enable latches. Because the combinational comparator tree settles concurrently with cache tag lookup, valid writes execute with <strong>0 extra clock cycles</strong> and unmodified binaries.
+          </p>
+          <p class="mono" style="font-size:12px; color:var(--ink);">
+            Fault Hooks: Intel MCA (x86-64) · ARM RAS/SError · RISC-V mcause=7 / NMI
+          </p>
+        </div>
+      </div>
+
+      <div class="code-head">
+        <span>Synthesizable 64-bit Bus Interlock — hshiu_memory_bus_interlock.v (PAT-003 Rev 2)</span>
+        <button type="button" class="copy-btn" data-copy="verilog-src">Copy RTL</button>
+      </div>
+      <pre id="verilog-src" class="code-block">module hshiu_memory_bus_interlock (
+    input  wire        clk,
+    input  wire        interlock_enable,
+    input  wire        cpu_write_req,
+    input  wire [63:0] cpu_write_addr,
+    input  wire [63:0] bound_lower_limit,
+    input  wire [63:0] bound_upper_limit,
+    input  wire [63:0] segment_permission_mask,
+    output wire        sig_state_halt,
+    output wire        cache_write_enable,
+    output reg         security_violation_interrupt
+);
+    wire predicate_lower_ok   = (cpu_write_addr &gt;= bound_lower_limit);
+    wire predicate_upper_ok   = (cpu_write_addr &lt;= bound_upper_limit);
+    wire predicate_mask_ok    = ((cpu_write_addr &amp; segment_permission_mask) == 64'd0);
+    wire predicate_segment_ok = (cpu_write_addr[2:0] == 3'b000);
+
+    wire safety_violation_comb = interlock_enable &amp;&amp; cpu_write_req &amp;&amp;
+        !(predicate_lower_ok &amp;&amp; predicate_upper_ok &amp;&amp;
+          predicate_mask_ok &amp;&amp; predicate_segment_ok);
+
+    assign sig_state_halt     = safety_violation_comb;
+    assign cache_write_enable = cpu_write_req &amp;&amp; !safety_violation_comb;
+
+    always @(posedge clk) begin
+        security_violation_interrupt &lt;= safety_violation_comb;
+    end
+endmodule</pre>
+
+      <div class="code-head" style="margin-top:20px;">
+        <span>Widened Host Reference — hshiu_bounds_safe (PAT-001 Rev 2)</span>
+        <button type="button" class="copy-btn" data-copy="cpp-src">Copy C++</button>
+      </div>
+      <pre id="cpp-src" class="code-block">static inline bool hshiu_bounds_safe(
+    int64_t TR, int64_t TC, int64_t EH, int64_t EW, int64_t CH, int64_t CW
+) {
+    // Addition form eliminates unsigned underflow when EH &gt; CH or EW &gt; CW
+    if (TR &lt; 0 || TC &lt; 0 || EH &lt;= 0 || EW &lt;= 0 || CH &lt;= 0 || CW &lt;= 0) return false;
+    return (TR + EH &lt;= CH) &amp;&amp; (TC + EW &lt;= CW);
+}</pre>
+    </section>
+
+    <!-- 02 D4 PARITY ALU -->
+    <section id="d4-alu" class="section">
+      <div class="section-head">
+        <div class="sec-num">02 // D-ALU &amp; Constant Power</div>
+        <div>
+          <h2>Multiplier-free <span class="mono">D4</span> integer parity unit &amp; 1-bit parity compensation.</h2>
+          <p class="section-sub">
+            Rotating even-dimensioned discrete tiles around <span class="mono">(H_E - 1)/2 = k + 0.5</span> via IEEE-754 trigonometry produces non-integer coordinates and rounding collisions (up to 6.25% on 8x8 tiles and 1,280 collisions on a 64x64x32 volume). The D-ALU (<span class="mono">PAT-002</span>) replaces FP multipliers and trig ROMs with 16-bit integer subtractors, an 8:1 mux, and a 1-bit parity offset <span class="mono">Delta_parity(sigma)</span> from <span class="mono">LSB(H_E, W_E)</span>.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:20px;">
+        <table>
+          <thead>
+            <tr>
+              <th>3-Bit Opcode</th>
+              <th>Dihedral Symmetry</th>
+              <th>Output Dimensions (H', W')</th>
+              <th>Closed-Form Integer Map (r'', c'')</th>
+              <th class="num">Coordinate Drift</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">R_0 (000)</td><td>Identity</td><td class="mono">(H_E, W_E)</td><td class="mono">(r', c')</td><td class="num">0.0000%</td></tr>
+            <tr><td class="mono">R_90 (001)</td><td>90 deg Clockwise</td><td class="mono">(W_E, H_E)</td><td class="mono">(c', H_E - 1 - r')</td><td class="num">0.0000%</td></tr>
+            <tr><td class="mono">R_180 (010)</td><td>180 deg Rotation</td><td class="mono">(H_E, W_E)</td><td class="mono">(H_E - 1 - r', W_E - 1 - c')</td><td class="num">0.0000%</td></tr>
+            <tr><td class="mono">R_270 (011)</td><td>270 deg Clockwise</td><td class="mono">(W_E, H_E)</td><td class="mono">(W_E - 1 - c', r')</td><td class="num">0.0000%</td></tr>
+            <tr><td class="mono">F_H (100)</td><td>Horizontal Reflection</td><td class="mono">(H_E, W_E)</td><td class="mono">(r', W_E - 1 - c')</td><td class="num">0.0000%</td></tr>
+            <tr><td class="mono">F_V (101)</td><td>Vertical Reflection</td><td class="mono">(H_E, W_E)</td><td class="mono">(H_E - 1 - r', c')</td><td class="num">0.0000%</td></tr>
+            <tr><td class="mono">F_D (110)</td><td>Main Diagonal Transpose</td><td class="mono">(W_E, H_E)</td><td class="mono">(c', r')</td><td class="num">0.0000%</td></tr>
+            <tr><td class="mono">F_A (111)</td><td>Anti-Diagonal Transpose</td><td class="mono">(W_E, H_E)</td><td class="mono">(W_E - 1 - c', H_E - 1 - r')</td><td class="num">0.0000%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="math-grid">
+        <div class="proof-card">
+          <h3>Bijectivity &amp; Unity MTF Proof</h3>
+          <p>
+            Since <span class="mono">D4</span> is closed under composition and every element <span class="mono">sigma</span> has an exact algebraic inverse <span class="mono">sigma^-1</span>, chained orthogonal re-orientations obey <span class="mono">T_{sigma^-1}(T_sigma(r,c)) == (r,c)</span> with modulation transfer function <span class="mono">MTF == 1.0000</span> up to Nyquist—zero interpolation blur across DICOM/CT/MRI or lattice slices.
+          </p>
+        </div>
+        <div class="proof-card">
+          <h3>Constant-Power &amp; Bit-Slice Gating (<span class="mono">PAT-090</span>)</h3>
+          <p>
+            Cryptographic coordinate transforms in smartcards and PQC lattice kernels require uniform dynamic power curves to resist DPA/SPA side-channel leakage. Fixed-depth mux/subtractor datapaths plus bit-slice power gating (disabling upper adder slices on compact tiles) eliminate data-dependent branching while bounding switching energy.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 ELIDED CIPHER TRANSPOSE + SPARSE O(P) + BOOT -->
+    <section class="section">
+      <div class="section-head">
+        <div class="sec-num">03 // PQC, Cipher &amp; Boot</div>
+        <div>
+          <h2>Elided cipher transposition (<span class="mono">T-014</span>), canonical boot hashing (<span class="mono">T-042</span>), and <span class="mono">O(P)</span> streaming.</h2>
+          <p class="section-sub">
+            Extending exact discrete geometry from spatial tensors directly into cryptographic round functions, firmware verification, and PQC shortest-vector lattice pipelines.
+          </p>
+        </div>
+      </div>
+
+      <div class="cols-3">
+        <article class="cell">
+          <div class="cell-code">T-014 // Cipher Rounds</div>
+          <h3>Elided GF-Linear Transpose</h3>
+          <p>
+            AES-class and matrix-based round functions alternate row and column phases. Rather than holding dual state buffers or running data-dependent swap loops (a timing side-channel vector), <span class="mono">T-014</span> expresses the transpose as a Galois-field-linear index automorphism and pre-permutes round constants and MixColumns operand order.
+          </p>
+          <ul>
+            <li>Temporary swap buffer: Eliminated</li>
+            <li>Swap-branch timing skew: Eliminated</li>
+            <li>Search classes: H04L 9/06, G06F 21/72</li>
+          </ul>
+        </article>
+
+        <article class="cell">
+          <div class="cell-code">T-042 / PAT-096 // Boot</div>
+          <h3>Canonical State-Hash Verify</h3>
+          <p>
+            Standard signatures verify channel authenticity of bytes received—so a silently truncated OTA image still verifies over the truncated payload. <span class="mono">T-042</span> canonically serializes flash contents by logical state (independent of physical layout) and checks the digest against a build-time commitment before boot.
+          </p>
+          <ul>
+            <li>Discrete secure element: Not required</li>
+            <li>Re-laid-out identical images: Verify cleanly</li>
+            <li>Two-tier IHG: xxHash64 + exact tuple verify</li>
+          </ul>
+        </article>
+
+        <article class="cell">
+          <div class="cell-code">T-101 &amp; PAT-093/107 // PQC</div>
+          <h3>Equivalence &amp; Isolation</h3>
+          <p>
+            <span class="mono">T-101</span> converts dihedral index maps into a syntactic canonical normal form so optimized SIMD/RTL kernels are proved equivalent to reference code without symbolic execution. <span class="mono">PAT-093</span> applies <span class="mono">O(P)</span> sparse extraction + <span class="mono">D4</span> parity ALUs to SVP lattice search, paired with <span class="mono">PAT-107</span> asynchronous clock-gating isolation.
+          </p>
+          <ul>
+            <li>O(P) active-set speedup: 8,855.5x at N=1024</li>
+            <li>T-101 verification: Boundary/odd-extent exact</li>
+            <li>PAT-093/107 HIL silicon test: Pending Phase 2</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 HONEST BOUNDARIES -->
+    <section id="boundaries" class="section">
+      <div class="section-head">
+        <div class="sec-num">04 // Operating Envelope</div>
+        <div>
+          <h2>Formal capability boundaries (where the toolkit stops working).</h2>
+          <p class="section-sub">
+            Derived directly from <span class="mono">patent_catalogue_v2/01_TAXONOMY.md</span>. Stating explicit failure boundaries prevents misapplication and withstands technical due diligence.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mechanism</th>
+              <th>Works When</th>
+              <th>Fails / Out-of-Scope When</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">A1 // Parity-Offset D4</td>
+              <td>Discrete coordinates on bounded integer lattices under dihedral group actions.</td>
+              <td>Non-dihedral transforms (shear, arbitrary perspective warps) or unbounded adaptive meshes.</td>
+            </tr>
+            <tr>
+              <td class="mono">A3 // Sparse O(P) Extract</td>
+              <td>Active density <span class="mono">P/(W*H) &lt; ~10%</span> with directly addressable active coordinates.</td>
+              <td>Dense payloads where active-set discovery costs more than a sequential scan.</td>
+            </tr>
+            <tr>
+              <td class="mono">B2 // Canonical State Hash</td>
+              <td>All state transitions are deterministic given inputs and logical serialization order.</td>
+              <td>Hardware with undocumented nondeterminism, uninitialized SRAM, or timing-dependent cache leaks.</td>
+            </tr>
+            <tr>
+              <td class="mono">D2 // Cycle-Bounded Gate</td>
+              <td>Containment predicates reduce to fixed-depth arithmetic comparisons on live signals (<span class="mono">B_safe</span>).</td>
+              <td>Policy requires full neural/ML inference inside the safety gate or high-dim (&gt;6–8) reachability.</td>
+            </tr>
+            <tr>
+              <td class="mono">C1–C4 // Fisher-Rao SG</td>
+              <td>Identifiable parameter metric <span class="mono">g_ij</span> with sufficient samples to partition rigid vs. plastic directions.</td>
+              <td>Non-identifiable models, adversarial label shifts, or chaotic plants lacking a computable Lyapunov function.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>PARITYGATE SYSTEMS // TECHNICAL ARCHITECTURE &amp; RTL SPECIFICATION</div>
+      <div><a href="index.html" style="border-bottom:1px solid var(--ink);">OVERVIEW</a> &middot; <a href="pitch_deck.html" style="border-bottom:1px solid var(--ink);">PITCH DECK</a></div>
+    </footer>
+
+  </main>
+
+  <script>
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.dataset.copy);
+        if (!target || !navigator.clipboard) return;
+        navigator.clipboard.writeText(target.textContent).then(() => {
+          const prev = btn.textContent;
+          btn.textContent = "Copied";
+          setTimeout(() => { btn.textContent = prev; }, 1400);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

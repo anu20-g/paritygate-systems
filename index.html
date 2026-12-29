@@ -16,10 +16,11 @@
         <span class="brand-tag">TRDL Spinout // Cluster IV</span>
       </div>
       <nav class="nav-row" aria-label="Primary navigation">
-        <a href="#architecture">Architecture</a>
+        <a href="index.html">Overview</a>
+        <a href="architecture.html">Technical Deep-Dive</a>
         <a href="#simulator">B_safe Gate Lab</a>
         <a href="#benchmarks">Benchmarks</a>
-        <a href="#ip-ledger">IP &amp; Filing Ledger</a>
+        <a href="#team">Leadership</a>
         <a href="#swot">SWOT</a>
         <a href="pitch_deck.html" class="nav-cta">Pitch Deck</a>
       </nav>
@@ -37,9 +38,9 @@
           ParityGate Systems commercializes three verified arithmetic and geometric primitives from Tewary Research &amp; Development Lab (TRDL): carry-guarded boundary containment (<span class="mono">B_safe</span>), exact discrete <span class="mono">D4</span> parity transforms with zero coordinate drift, and canonical state-hash boot verification.
         </p>
         <div class="hero-actions">
-          <a href="#simulator" class="btn btn-primary">Test B_safe Interlock</a>
-          <a href="pitch_deck.html" class="btn">Open 10-Slide Pitch Deck</a>
-          <a href="#ip-ledger" class="btn">Inspect IP Provenance</a>
+          <a href="architecture.html" class="btn btn-primary">Technical Deep-Dive &amp; RTL</a>
+          <a href="#simulator" class="btn">Test B_safe Interlock</a>
+          <a href="pitch_deck.html" class="btn">Open Pitch Deck</a>
         </div>
       </div>
 
@@ -67,6 +68,10 @@
         <div class="spec-row">
           <span class="spec-k">Primary Wedge</span>
           <span class="spec-v">PQC Firmware + RTL Interlock SDK</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k">Executive Team</span>
+          <span class="spec-v">7 Chief Officers (CSE AI/ML)</span>
         </div>
         <div class="spec-row">
           <span class="spec-k">Target Incorporation</span>
@@ -186,6 +191,10 @@
           <text x="710" y="154" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#b83a24">- Gate subsystem clock (PAT-107)</text>
           <text x="710" y="174" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#b83a24">- Zeroize key registers; hold S_t</text>
         </svg>
+        <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <span class="mono" style="font-size:12px; color:var(--ink-muted);">Full 64-bit Verilog RTL, D4 integer parity table, GF-linear cipher transposition &amp; taxonomy limits:</span>
+          <a href="architecture.html" class="btn">Read Technical Deep-Dive &rarr;</a>
+        </div>
       </div>
     </section>
 
@@ -372,10 +381,80 @@
       </div>
     </section>
 
-    <!-- 06 SWOT -->
+    <!-- 06 LEADERSHIP / CHIEF OFFICERS -->
+    <section id="team" class="section">
+      <div class="section-head">
+        <div class="sec-num">06 // Executive Leadership</div>
+        <div>
+          <h2>Founding team &amp; Chief Officers.</h2>
+          <p class="section-sub">
+            Seven founding officers (B.Tech CSE, AI/ML) mapped by verified hardware and systems engineering domain across TRDL and External Portfolio disclosures.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Officer</th>
+              <th>Chief Executive Title</th>
+              <th>Verified Domain &amp; Portfolio Track</th>
+              <th>Primary Hardware / Patent Focus</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Anurag Tewary</strong></td>
+              <td class="mono">CEO &amp; Chief Architect</td>
+              <td>Compiler-aware ML systems, discrete geometry, Stability Geometry architecture</td>
+              <td class="mono">PAT-001 (Filed), Cluster IV, AT-HW-A01</td>
+            </tr>
+            <tr>
+              <td><strong>Arshia Sethi</strong></td>
+              <td class="mono">CISO (Chief Info Security Officer)</td>
+              <td>Privacy-preserving ML, watermarking, data-centric auditing &amp; crypto-bus verification</td>
+              <td class="mono">AS-HW-A01 (ATECC608B Crypto-Bus Gate Token)</td>
+            </tr>
+            <tr>
+              <td><strong>Laksh Sharma</strong></td>
+              <td class="mono">CTO (Chief Technology Officer)</td>
+              <td>Inline hardware security firewalls, LLM verification &amp; evaluation harnesses</td>
+              <td class="mono">LS-HW-A01 (Inline USB-C BadUSB Firewall)</td>
+            </tr>
+            <tr>
+              <td><strong>Sumit Kaushal</strong></td>
+              <td class="mono">COO (Chief Operating Officer)</td>
+              <td>MLOps, drift monitoring, model compression &amp; industrial fault relay systems</td>
+              <td class="mono">SK-HW-A01 (Industrial Fault Relay Monitor)</td>
+            </tr>
+            <tr>
+              <td><strong>Sarah Rastogi</strong></td>
+              <td class="mono">CPO (Chief Product Officer)</td>
+              <td>Multimodal document understanding, OCR, low-resource NLP &amp; optical encoder systems</td>
+              <td class="mono">SR-HW-A01 (Optical-Encoder Tactile Reader)</td>
+            </tr>
+            <tr>
+              <td><strong>Saim Patel</strong></td>
+              <td class="mono">CSO (Chief Strategy Officer)</td>
+              <td>Graph ML, knowledge graph engineering &amp; low-power bistable hardware control</td>
+              <td class="mono">SP-HW-A01 (Creep-Compensated Controller)</td>
+            </tr>
+            <tr>
+              <td><strong>Hemant Thakur</strong></td>
+              <td class="mono">CRO (Chief Research Officer)</td>
+              <td>Edge perception, computer vision &amp; dual-stage analog-hardware wakeup gates</td>
+              <td class="mono">HT-HW-A01 (Dual-Stage Wakeup Gate)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 07 SWOT -->
     <section id="swot" class="section">
       <div class="section-head">
-        <div class="sec-num">06 // SWOT Matrix</div>
+        <div class="sec-num">07 // SWOT Matrix</div>
         <div>
           <h2>Strategic assessment for registration and fundraising.</h2>
         </div>
@@ -396,7 +475,7 @@
           <ul>
             <li>Dedicated PQC / RTL / HIL benchmarks for <span class="mono">PAT-090/093/096/107</span> are still pending execution.</li>
             <li>Cluster IV specs and Tier-A candidates require formal prior-art search and provisional filing.</li>
-            <li>Pre-revenue with zero external pilot deployments yet; single-founder execution bandwidth.</li>
+            <li>Pre-revenue with zero external pilot deployments yet; early undergraduate leadership team balancing academic &amp; commercial execution.</li>
             <li>Proprietorship Udyam status cannot unlock DPIIT Startup India tax/patent rebates or VC equity without Pvt Ltd / LLP incorporation.</li>
           </ul>
         </div>
