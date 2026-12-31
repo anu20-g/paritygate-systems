@@ -106,9 +106,10 @@
         </div>
         <div class="canva-viewer-bar">
           <span id="canva-slide-counter" class="mono" style="font-size:12px;">CANVA SLIDE 01 / 11</span>
-          <div style="display:flex; gap:8px;">
-            <button type="button" id="canva-prev" class="preset-btn">&larr; Prev Slide</button>
-            <button type="button" id="canva-next" class="preset-btn">Next Slide &rarr;</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" id="canva-prev" class="preset-btn">&larr; Prev</button>
+            <select id="canva-slide-select" class="preset-btn" aria-label="Select Canva slide"></select>
+            <button type="button" id="canva-next" class="preset-btn">Next &rarr;</button>
           </div>
         </div>
         <div id="canva-thumbs" class="canva-thumbs" aria-label="Slide thumbnails"></div>
@@ -189,7 +190,7 @@
           B_safe := (T_R &gt;= 0) &amp;&amp; (T_C &gt;= 0) &amp;&amp; (!c_ovf_R) &amp;&amp; (!c_ovf_C) &amp;&amp; (T_R + H_E &lt;= C_H) &amp;&amp; (T_C + W_E &lt;= C_W)
         </div>
 
-        <svg viewBox="0 0 980 230" width="100%" height="auto" role="img" aria-label="ParityGate three-stage hardware pipeline diagram" style="display:block; margin-top:16px;">
+        <svg class="pipeline-svg" viewBox="0 0 980 230" width="100%" height="auto" role="img" aria-label="ParityGate three-stage hardware pipeline diagram">
           <rect x="1" y="1" width="978" height="228" fill="#f8f6f1" stroke="#c9c2b4" stroke-width="1"/>
           <!-- Stage 1 -->
           <rect x="28" y="36" width="270" height="156" fill="#f3f0e8" stroke="#141413" stroke-width="1.5"/>
@@ -226,6 +227,41 @@
           <text x="710" y="154" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#b83a24">- Gate subsystem clock (PAT-107)</text>
           <text x="710" y="174" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#b83a24">- Zeroize key registers; hold S_t</text>
         </svg>
+
+        <div class="pipeline-mobile" aria-label="ParityGate three-stage hardware pipeline">
+          <div class="pipe-card">
+            <div class="cell-code">STAGE 01 // STATE &amp; PARITY</div>
+            <h4>Invariant Transform Unit</h4>
+            <ul>
+              <li>- O(P) sparse coordinate extract</li>
+              <li>- D4 integer parity (0.00% drift)</li>
+              <li>- GF-linear cipher transpose</li>
+              <li>- Canonical state serializer</li>
+            </ul>
+          </div>
+          <div class="pipe-arrow">&darr;</div>
+          <div class="pipe-card">
+            <div class="cell-code">STAGE 02 // PARALLEL GATE</div>
+            <h4>Carry-Guarded Comparator</h4>
+            <ul>
+              <li>- Evaluates T_R + H_E &lt;= C_H</li>
+              <li>- Monitors carry flags c_ovf_R/C</li>
+              <li>- Zero added cycle on valid path</li>
+              <li>- Immune to unsigned wraparound</li>
+            </ul>
+          </div>
+          <div class="pipe-arrow">&darr;</div>
+          <div class="pipe-card interlock">
+            <div class="cell-code">STAGE 03 // INTERLOCK</div>
+            <h4>Write-Inhibit &amp; Zeroize</h4>
+            <ul>
+              <li>- If B_safe == 1: commit S_{t+1}</li>
+              <li>- If B_safe == 0: inhibit WE</li>
+              <li>- Gate subsystem clock (PAT-107)</li>
+              <li>- Zeroize key registers; hold S_t</li>
+            </ul>
+          </div>
+        </div>
         <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
           <span class="mono" style="font-size:12px; color:var(--ink-muted);">Full 64-bit Verilog RTL, D4 integer parity table, GF-linear cipher transposition &amp; taxonomy limits:</span>
           <a href="architecture.html" class="btn">Read Technical Deep-Dive &rarr;</a>

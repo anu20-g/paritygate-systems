@@ -23,6 +23,7 @@
   const canvaWrap = document.getElementById("canva-gallery-wrap");
   const canvaImg = document.getElementById("canva-slide-img");
   const canvaCounter = document.getElementById("canva-slide-counter");
+  const canvaSelect = document.getElementById("canva-slide-select");
   const canvaPrev = document.getElementById("canva-prev");
   const canvaNext = document.getElementById("canva-next");
   const canvaThumbs = document.getElementById("canva-thumbs");
@@ -36,6 +37,7 @@
       canvaImg.src = `assets/slides/slide-${numStr}.png`;
       canvaImg.alt = `ParityGate Systems Canva Slide ${numStr} of ${TOTAL_SLIDES}`;
       canvaCounter.textContent = `CANVA SLIDE ${numStr} / ${TOTAL_SLIDES}`;
+      if (canvaSelect) canvaSelect.value = String(slideIdx);
       canvaThumbs.querySelectorAll(".canva-thumb-btn").forEach((b, idx) => {
         b.classList.toggle("active", idx + 1 === slideIdx);
       });
@@ -43,6 +45,12 @@
 
     for (let i = 1; i <= TOTAL_SLIDES; i++) {
       const numStr = String(i).padStart(2, "0");
+      if (canvaSelect) {
+        const opt = document.createElement("option");
+        opt.value = String(i);
+        opt.textContent = `Slide ${numStr}`;
+        canvaSelect.appendChild(opt);
+      }
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "canva-thumb-btn" + (i === 1 ? " active" : "");
@@ -50,6 +58,10 @@
       btn.innerHTML = `<img src="assets/slides/slide-${numStr}.png" alt="Slide ${numStr}" loading="lazy">`;
       btn.addEventListener("click", () => showCanvaSlide(i));
       canvaThumbs.appendChild(btn);
+    }
+
+    if (canvaSelect) {
+      canvaSelect.addEventListener("change", () => showCanvaSlide(Number(canvaSelect.value)));
     }
 
     if (canvaToggleBtn) {
