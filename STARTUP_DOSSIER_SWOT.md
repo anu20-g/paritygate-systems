@@ -10,8 +10,8 @@
 - **Arshia Sethi — CPO:** Privacy-preserving ML, watermarking, data-centric auditing & crypto-bus productization (`AS-HW-A01`, ATECC608B token)
 - **Sumit Kaushal — CISO:** Security monitoring, drift detection, model hardening & industrial fault-relay defense (`SK-HW-A01`)
 - **Sarah Rastogi — COO:** Multimodal document understanding, OCR, low-resource NLP & operational delivery (`SR-HW-A01`)
-- **Hemant Thakur — CRO (Chief Research Officer):** Edge perception, computer vision & dual-stage analog wakeup gates (`HT-HW-A01`)
-- **Laksh Sharma — CRO (Chief Revenue Officer):** Enterprise pilot qualification, inline firewall commercialization & verification harnesses (`LS-HW-A01`, USB-C BadUSB firewall)  
+- **Hemant Thakur — CRO (Chief Revenue Officer):** Enterprise pilot qualification, edge-hardware commercialization & partner deployments (`HT-HW-A01`)
+- **Laksh Sharma — CRO (Chief Research Officer):** Inline hardware firewall research, LLM verification & evaluation harnesses (`LS-HW-A01`, USB-C BadUSB firewall)  
 
 **Domain:** Deterministic Post-Quantum Cryptography (PQC) & Hardware Root-of-Trust Security  
 
