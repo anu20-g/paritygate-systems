@@ -73,6 +73,8 @@ a {
 
 .mono {
   font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* ==================== HEADER (LEKSA MORPHING BAR) ==================== */
@@ -591,10 +593,14 @@ body.theme-dark .theme-switch::after {
 /* ==================== 2-COLUMN INTRO + CARDS ==================== */
 .split-intro {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 32px;
   padding: 36px 0 40px;
   align-items: start;
+}
+
+.split-intro > * {
+  min-width: 0;
 }
 
 .split-intro h2 {
@@ -1215,7 +1221,7 @@ td.num, th.num {
   .swot-grid,
   .drawer-grid,
   .footer-cols {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .nav-drawer {
     border-radius: 20px;
