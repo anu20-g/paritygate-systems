@@ -1,33 +1,60 @@
-// ParityGate Systems — Dynamic Interactivity, Mobile Nav, Arithmetic Simulators & Benchmark Explorer
+// ParityGate Systems — Theme Switcher, Popup Drawer, Canva Gallery & Arithmetic Simulators
 (function () {
-  // 1. Mobile Navigation Drawer
-  const navToggle = document.getElementById("nav-toggle");
-  const navRow = document.getElementById("nav-row");
-  if (navToggle && navRow) {
-    navToggle.addEventListener("click", () => {
-      const open = navRow.classList.toggle("open");
-      navToggle.setAttribute("aria-expanded", String(open));
-      navToggle.textContent = open ? "Close" : "Menu";
-    });
-    navRow.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navRow.classList.remove("open");
-        navToggle.setAttribute("aria-expanded", "false");
-        navToggle.textContent = "Menu";
-      });
-    });
+  // 1. Dark / Light Theme Persistence (Leksa Toggle)
+  const THEME_KEY = "paritygate_theme";
+  const savedTheme = localStorage.getItem(THEME_KEY);
+  if (savedTheme === "dark") {
+    document.body.classList.add("theme-dark");
   }
 
-  // 2. Native Canva Exported Slide Gallery (index.html — zero iframe refusal)
-  const canvaToggleBtn = document.getElementById("btn-canva-gallery");
-  const canvaWrap = document.getElementById("canva-gallery-wrap");
+  document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const dark = document.body.classList.toggle("theme-dark");
+      localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
+    });
+  });
+
+  // 2. Sticky Header Scroll Morph
+  const header = document.getElementById("site-header");
+  if (header) {
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 36);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  // 3. Full-Screen Rounded Popup Navigation Drawer (+)
+  const drawerBackdrop = document.getElementById("nav-drawer-backdrop");
+  const drawerOpenBtns = document.querySelectorAll("[data-drawer-open]");
+  const drawerCloseBtn = document.getElementById("drawer-close");
+
+  function setDrawer(open) {
+    if (!drawerBackdrop) return;
+    drawerBackdrop.classList.toggle("open", open);
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+
+  drawerOpenBtns.forEach((b) => b.addEventListener("click", () => setDrawer(true)));
+  if (drawerCloseBtn) drawerCloseBtn.addEventListener("click", () => setDrawer(false));
+  if (drawerBackdrop) {
+    drawerBackdrop.addEventListener("click", (e) => {
+      if (e.target === drawerBackdrop) setDrawer(false);
+    });
+    drawerBackdrop.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => setDrawer(false));
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setDrawer(false);
+  });
+
+  // 4. Native Canva Exported Slide Gallery (11 Slides)
   const canvaImg = document.getElementById("canva-slide-img");
   const canvaCounter = document.getElementById("canva-slide-counter");
   const canvaSelect = document.getElementById("canva-slide-select");
   const canvaPrev = document.getElementById("canva-prev");
   const canvaNext = document.getElementById("canva-next");
   const canvaThumbs = document.getElementById("canva-thumbs");
-  if (canvaWrap && canvaImg && canvaCounter && canvaThumbs) {
+  if (canvaImg && canvaCounter && canvaThumbs) {
     const TOTAL_SLIDES = 11;
     let slideIdx = 1;
 
@@ -36,7 +63,7 @@
       const numStr = String(slideIdx).padStart(2, "0");
       canvaImg.src = `assets/slides/slide-${numStr}.png`;
       canvaImg.alt = `ParityGate Systems Canva Slide ${numStr} of ${TOTAL_SLIDES}`;
-      canvaCounter.textContent = `CANVA SLIDE ${numStr} / ${TOTAL_SLIDES}`;
+      canvaCounter.textContent = `SLIDE ${numStr} / ${TOTAL_SLIDES}`;
       if (canvaSelect) canvaSelect.value = String(slideIdx);
       canvaThumbs.querySelectorAll(".canva-thumb-btn").forEach((b, idx) => {
         b.classList.toggle("active", idx + 1 === slideIdx);
@@ -60,17 +87,7 @@
       canvaThumbs.appendChild(btn);
     }
 
-    if (canvaSelect) {
-      canvaSelect.addEventListener("change", () => showCanvaSlide(Number(canvaSelect.value)));
-    }
-
-    if (canvaToggleBtn) {
-      canvaToggleBtn.addEventListener("click", () => {
-        const opening = !canvaWrap.classList.contains("open");
-        canvaWrap.classList.toggle("open", opening);
-        canvaToggleBtn.textContent = opening ? "Hide Canva Slides" : "View Canva Slides";
-      });
-    }
+    if (canvaSelect) canvaSelect.addEventListener("change", () => showCanvaSlide(Number(canvaSelect.value)));
     if (canvaPrev) canvaPrev.addEventListener("click", () => showCanvaSlide(slideIdx - 1));
     if (canvaNext) canvaNext.addEventListener("click", () => showCanvaSlide(slideIdx + 1));
 
@@ -86,7 +103,7 @@
     showCanvaSlide(1);
   }
 
-  // 3. 16-bit / 32-bit Unsigned Underflow vs. B_safe Simulator
+  // 5. 16-bit / 32-bit Unsigned Underflow vs. B_safe Simulator
   const trInput = document.getElementById("inp-tr");
   const heInput = document.getElementById("inp-he");
   const chInput = document.getElementById("inp-ch");
@@ -109,8 +126,7 @@
       const uHE = ((Math.trunc(rawHE) % mod) + mod) % mod;
       const uCH = ((Math.trunc(rawCH) % mod) + mod) % mod;
 
-      const diffUnsigned = ((uCH - uHE) & mask) >>> 0;
-      const diffExact = bits === 16 ? ((uCH - uHE + mod) % mod) : diffUnsigned;
+      const diffExact = bits === 16 ? ((uCH - uHE + mod) % mod) : (((uCH - uHE) & mask) >>> 0);
       const underflowed = uHE > uCH;
       const naiveAllows = uTR <= diffExact;
 
@@ -123,51 +139,39 @@
       const bsafeAllows = signOK && !carryOvf && sumFull <= uCH;
 
       naiveOut.innerHTML = `
-        <span class="result-badge ${naiveBypassed ? "badge-fail" : (naiveAllows === actuallySafe ? "badge-pass" : "badge-warn")}">
+        <span class="badge ${naiveBypassed ? "badge-warn" : (naiveAllows === actuallySafe ? "badge-ok" : "badge-warn")}">
           Naive ${bits}-bit Sub: ${naiveAllows ? "ALLOW WRITE" : "BLOCK WRITE"}
         </span>
-        <div class="mono" style="font-size:12px; margin-bottom:8px;">
-          Check: T_R &lt;= uint${bits}(C_H - H_E)
-        </div>
-        <div class="mono" style="font-size:12px; color:#55534d; line-height:1.55;">
+        <div class="mono" style="font-size:12px; margin-bottom:8px;">T_R &lt;= uint${bits}(C_H - H_E)</div>
+        <div class="mono" style="font-size:12px; color:var(--ink-muted); line-height:1.6;">
           uint${bits}(T_R) = ${uTR}<br>
-          uint${bits}(C_H - H_E) = ${diffExact} ${underflowed ? '<strong style="color:#b83a24;">(UNDERFLOW WRAPPED)</strong>' : ""}<br>
+          uint${bits}(C_H - H_E) = ${diffExact} ${underflowed ? '<strong style="color:var(--warn);">(UNDERFLOW WRAPPED)</strong>' : ""}<br>
           Ground Truth Safe = ${actuallySafe ? "YES" : "NO"}<br>
-          Outcome = ${naiveBypassed ? '<strong style="color:#b83a24;">SILENT CONTAINMENT BYPASS</strong>' : "Matched mathematical bound"}
+          Outcome = ${naiveBypassed ? '<strong style="color:var(--warn);">SILENT CONTAINMENT BYPASS</strong>' : "Matched bound"}
         </div>
       `;
 
       bsafeOut.innerHTML = `
-        <span class="result-badge ${bsafeAllows ? "badge-pass" : "badge-fail"}">
-          ParityGate B_safe (${bits}-bit): ${bsafeAllows ? "ALLOW COMMIT" : "ASSERT INTERLOCK"}
+        <span class="badge ${bsafeAllows ? "badge-ok" : "badge-warn"}">
+          B_safe (${bits}-bit): ${bsafeAllows ? "ALLOW COMMIT" : "INTERLOCK HALT"}
         </span>
-        <div class="mono" style="font-size:12px; margin-bottom:8px;">
-          Check: (T_R &gt;= 0) &amp;&amp; (!c_ovf) &amp;&amp; (T_R + H_E &lt;= C_H)
-        </div>
-        <div class="mono" style="font-size:12px; color:#55534d; line-height:1.55;">
-          Sign Valid (T_R &gt;= 0) = ${signOK}<br>
-          Carry Overflow (c_ovf) = ${carryOvf ? '<strong style="color:#b83a24;">1 (OVERFLOW)</strong>' : "0"}<br>
-          Exact Sum (T_R + H_E) = ${rawTR + rawHE} vs C_H = ${rawCH}<br>
-          Outcome = <strong style="color:#1f5e3b;">${bsafeAllows === actuallySafe ? "EXACT MATCH — ZERO BYPASS" : "INTERLOCKED"}</strong>
+        <div class="mono" style="font-size:12px; margin-bottom:8px;">(T_R &gt;= 0) &amp;&amp; (!c_ovf) &amp;&amp; (T_R + H_E &lt;= C_H)</div>
+        <div class="mono" style="font-size:12px; color:var(--ink-muted); line-height:1.6;">
+          Sign Valid = ${signOK} | Carry Overflow = ${carryOvf ? '<strong style="color:var(--warn);">1</strong>' : "0"}<br>
+          Exact Sum = ${rawTR + rawHE} vs Limit = ${rawCH}<br>
+          Outcome = <strong style="color:var(--ok);">${bsafeAllows === actuallySafe ? "EXACT MATCH — ZERO BYPASS" : "INTERLOCKED"}</strong>
         </div>
       `;
     }
 
-    document.querySelectorAll(".preset-btn[data-preset]").forEach((btn) => {
+    document.querySelectorAll(".tab-btn[data-preset]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const bits = widthSelect ? Number(widthSelect.value) : 32;
         const p = btn.dataset.preset;
-        if (p === "valid") {
-          trInput.value = 10; heInput.value = 64; chInput.value = 1024;
-        } else if (p === "underflow") {
-          trInput.value = 500; heInput.value = 2048; chInput.value = 1024;
-        } else if (p === "overflow") {
-          trInput.value = bits === 16 ? 65400 : 4294967200;
-          heInput.value = 200;
-          chInput.value = 1024;
-        } else if (p === "negative") {
-          trInput.value = -12; heInput.value = 32; chInput.value = 1024;
-        }
+        if (p === "valid") { trInput.value = 10; heInput.value = 64; chInput.value = 1024; }
+        else if (p === "underflow") { trInput.value = 500; heInput.value = 2048; chInput.value = 1024; }
+        else if (p === "overflow") { trInput.value = bits === 16 ? 65400 : 4294967200; heInput.value = 200; chInput.value = 1024; }
+        else if (p === "negative") { trInput.value = -12; heInput.value = 32; chInput.value = 1024; }
         evaluateGate();
       });
     });
@@ -178,7 +182,7 @@
     evaluateGate();
   }
 
-  // 4. Dynamic Benchmark Explorer (verified pat001/002/003 JSON data)
+  // 6. Dynamic Benchmark Explorer
   const benchView = document.getElementById("bench-dynamic-view");
   const benchTabs = document.querySelectorAll(".tab-btn[data-bench]");
   if (benchView && benchTabs.length) {
@@ -222,24 +226,20 @@
     function renderBench(key) {
       const d = BENCH_DATA[key];
       if (!d) return;
-      const bodyRows = d.rows.map((r) => {
-        const pct = r[4] || 100;
-        const isDanger = Boolean(r[5]);
-        return `
-          <tr>
-            <td class="mono">${r[0]}</td>
-            <td class="num">${r[1]}</td>
-            <td class="num">${r[2]}</td>
-            <td class="num">
-              <strong>${r[3]}</strong>
-              <div class="bar-track"><div class="bar-fill ${isDanger ? "danger" : ""}" style="width:${pct}%"></div></div>
-            </td>
-          </tr>
-        `;
-      }).join("");
+      const bodyRows = d.rows.map((r) => `
+        <tr>
+          <td class="mono">${r[0]}</td>
+          <td class="num">${r[1]}</td>
+          <td class="num">${r[2]}</td>
+          <td class="num">
+            <strong>${r[3]}</strong>
+            <div class="bar-track"><div class="bar-fill ${r[5] ? "danger" : ""}" style="width:${r[4] || 100}%"></div></div>
+          </td>
+        </tr>
+      `).join("");
 
       benchView.innerHTML = `
-        <div class="table-wrap">
+        <div class="table-card">
           <table>
             <thead>
               <tr><th colspan="4">${d.title}</th></tr>
@@ -267,24 +267,23 @@
     renderBench("pat001");
   }
 
-  // 5. Mobile SWOT Quadrant Switcher
+  // 7. Mobile SWOT Quadrant Switcher
   const swotTabs = document.querySelectorAll(".tab-btn[data-swot]");
-  const swotBoxes = document.querySelectorAll(".swot-box[data-quad]");
-  if (swotTabs.length && swotBoxes.length) {
+  const swotCards = document.querySelectorAll(".swot-card[data-quad]");
+  if (swotTabs.length && swotCards.length) {
     swotTabs.forEach((btn) => {
       btn.addEventListener("click", () => {
         const q = btn.dataset.swot;
         swotTabs.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        swotBoxes.forEach((box) => {
-          const match = box.dataset.quad === q;
-          box.classList.toggle("hidden-mobile", !match);
+        swotCards.forEach((box) => {
+          box.classList.toggle("hidden-mobile", box.dataset.quad !== q);
         });
       });
     });
   }
 
-  // 6. D4 Operator Playground (architecture.html)
+  // 8. D4 Operator Playground (architecture.html)
   const d4Op = document.getElementById("d4-op");
   const d4He = document.getElementById("d4-he");
   const d4We = document.getElementById("d4-we");
@@ -311,20 +310,18 @@
       const r = Math.trunc(Number(d4R.value) || 0);
       const c = Math.trunc(Number(d4C.value) || 0);
       const op = d4Op.value;
-      const inBounds = r >= 0 && r < H && c >= 0 && c < W;
-      if (!inBounds) {
-        d4Out.innerHTML = `<span class="result-badge badge-fail">OUT OF LATTICE BOUNDS</span><div class="mono" style="font-size:12px;">Coordinate (${r}, ${c}) outside [0..${H - 1}] x [0..${W - 1}]. HSHIU forces MEM_WE = 0.</div>`;
+      if (r < 0 || r >= H || c < 0 || c >= W) {
+        d4Out.innerHTML = `<span class="badge badge-warn">OUT OF LATTICE BOUNDS</span><div class="mono" style="font-size:12px;">Coordinate (${r}, ${c}) outside [0..${H - 1}] x [0..${W - 1}]. HSHIU forces MEM_WE = 0.</div>`;
         return;
       }
       const fwd = applyD4(op, r, c, H, W);
       const invOp = INV[op];
       const back = applyD4(invOp, fwd.r, fwd.c, fwd.Hp, fwd.Wp);
-      const exact = back.r === r && back.c === c;
       d4Out.innerHTML = `
-        <span class="result-badge badge-pass">BIJECTIVE ROUND-TRIP VERIFIED (0.0000% DRIFT)</span>
+        <span class="badge badge-ok">BIJECTIVE ROUND-TRIP VERIFIED (0.0000% DRIFT)</span>
         <div class="mono" style="font-size:12.5px; line-height:1.6;">
           Forward T_${op}(${r}, ${c}) &rarr; (${fwd.r}, ${fwd.c}) on [${fwd.Hp} x ${fwd.Wp}]<br>
-          Inverse T_${invOp}(${fwd.r}, ${fwd.c}) &rarr; (${back.r}, ${back.c}) &nbsp;|&nbsp; Exact Match: <strong>${exact}</strong> &nbsp;|&nbsp; LSB Parity: (${H & 1}, ${W & 1})
+          Inverse T_${invOp}(${fwd.r}, ${fwd.c}) &rarr; (${back.r}, ${back.c}) &nbsp;|&nbsp; Exact Match: <strong>${back.r === r && back.c === c}</strong> &nbsp;|&nbsp; LSB Parity: (${H & 1}, ${W & 1})
         </div>
       `;
     }
