@@ -6,11 +6,11 @@
 **Lead Inventor / CEO:** Anurag Tewary  
 **Founding Chief Officers (B.Tech CSE, AI/ML):**
 - **Anurag Tewary — CEO & Chief Architect:** Compiler-aware ML systems, discrete geometry, Stability Geometry (`PAT-001` filed, Cluster IV, `AT-HW-A01`)
-- **Arshia Sethi — COO:** Privacy-preserving ML, watermarking, data-centric auditing & crypto-bus productization (`AS-HW-A01`, ATECC608B token)
+- **Arshia Sethi — COO:** Cross-team technical operations management & working-level supervision (maintains oversight of every officer's scope, deliverables, blockers & dependencies); privacy-preserving ML, watermarking, data-centric auditing & crypto-bus assurance (`AS-HW-A01`, ATECC608B token)
 - **Sarah Rastogi — CPO:** Multimodal document understanding, OCR, low-resource NLP & operational delivery (`SR-HW-A01`)
 - **Saim Patel — CTO:** Graph ML, knowledge graph engineering & low-power bistable hardware control (`SP-HW-A01`)
 - **Sumit Kaushal — CISO:** Security monitoring, drift detection, model hardening & industrial fault-relay defense (`SK-HW-A01`)
-- **Hemant Thakur — CRO (Chief Revenue Officer):** Enterprise pilot qualification, edge-hardware commercialization & partner deployments (`HT-HW-A01`)
+- **Hemant — CRO (Chief Revenue Officer):** Enterprise pilot qualification, edge-hardware commercialization & partner deployments (`HT-HW-A01`)
 - **Lakshya Sharma — CRO (Chief Research Officer):** Inline hardware firewall research, LLM verification & evaluation harnesses (`LS-HW-A01`, USB-C BadUSB firewall)  
 
 **Domain:** Deterministic Post-Quantum Cryptography (PQC) & Hardware Root-of-Trust Security  
